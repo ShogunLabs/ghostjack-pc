@@ -1,0 +1,60 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>GhostJack for Windows: download</title>
+<meta name="description" content="GhostJack plays your Windows PC's sound on your Android phone over Wi-Fi or USB, encrypted. Download the Windows app.">
+<style>
+:root{--bg:#101113;--surface:#1a1c20;--border:#303238;--text:#f2f3f5;--text2:#a0a3aa;--accent:#35c9ad;--on:#101113}
+@media (prefers-color-scheme:light){:root{--bg:#f5f5f3;--surface:#fff;--border:#dedfdc;--text:#202124;--text2:#666a70;--accent:#007a66;--on:#fff}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:720px;margin:0 auto;padding:40px 20px 64px}
+h1{font-size:30px;line-height:1.2;margin:0 0 4px;font-weight:600}
+h2{font-size:18px;margin:36px 0 8px;font-weight:600}
+p,li{color:var(--text)}
+.sub{color:var(--text2);margin:0 0 24px}
+.card{background:var(--surface);border:1px solid var(--border);border-radius:12px;padding:20px}
+.btn{display:inline-block;background:var(--accent);color:var(--on);font-weight:600;text-decoration:none;padding:12px 20px;border-radius:8px}
+.btn:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+.meta{color:var(--text2);font-size:14px;margin-top:10px}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--bg);border:1px solid var(--border);border-radius:6px;padding:2px 6px;word-break:break-all}
+a{color:var(--accent)}
+ol,ul{padding-left:22px}
+footer{margin-top:40px;color:var(--text2);font-size:14px}
+</style>
+</head>
+<body>
+<main>
+<h1>GhostJack for Windows</h1>
+<p class="sub">Keep the wire. Lose the distance. Play your PC's sound on your phone over Wi-Fi or USB, encrypted.</p>
+
+<div class="card">
+<a class="btn" href="https://github.com/ShogunLabs/ghostjack-pc/releases/download/v1.0.0/GhostJack-1.0.0-x64.msi">Download GhostJack 1.0.0 for Windows</a>
+<p class="meta">Windows 10 or 11, 64-bit. About 4.6 MB. Free. <a href="https://github.com/ShogunLabs/ghostjack-pc/releases/tag/v1.0.0">Release notes and checksum</a></p>
+</div>
+
+<h2>How to start</h2>
+<ol>
+<li>Install GhostJack and open it. Click <b>Start Streaming</b>.</li>
+<li>Install the GhostJack app on your Android phone.</li>
+<li>In the Windows app open <b>Devices</b>, then <b>Pair a phone</b>. Open the pairing link or QR code on your phone, once.</li>
+<li>Play something on your PC. The sound comes out of your phone.</li>
+</ol>
+<p>The phone and PC need to be on the same Wi-Fi network, or joined by a USB cable with USB debugging on.</p>
+
+<h2>Windows may show a warning</h2>
+<p>This installer is not signed with a paid code-signing certificate yet, so Windows SmartScreen can say "Windows protected your PC". If you downloaded it from this page, choose <b>More info</b>, then <b>Run anyway</b>. To be sure the file is the one published here, compare its checksum:</p>
+<p><code>certutil -hashfile GhostJack-1.0.0-x64.msi SHA256</code></p>
+<p>The expected value is on the <a href="https://github.com/ShogunLabs/ghostjack-pc/releases/tag/v1.0.0">release page</a>.</p>
+
+<h2>Your privacy</h2>
+<p>Your audio goes from your PC to your phone, encrypted, and is never recorded or sent to us. The Windows app has no ads, no accounts and no analytics. Read the <a href="https://shogunlabs.github.io/ghostjack-privacy/">privacy policy</a>.</p>
+
+<footer>
+<p>GhostJack is built by ShogunLabs on <a href="https://github.com/MengBad/lan-audio">lan-audio</a> by MengBad (MIT licence). Questions: <a href="mailto:reachoutneerajkumar@gmail.com">reachoutneerajkumar@gmail.com</a>.</p>
+</footer>
+</main>
+</body>
+</html>
