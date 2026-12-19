@@ -61,16 +61,25 @@ code{font-family:ui-monospace,Consolas,monospace;font-size:15px;word-break:break
     document.getElementById('none').hidden = false;
     return;
   }
-  var link = 'ghostjack-audio://premium#key=' + encodeURIComponent(key);
-  document.getElementById('open').href = link;
+  // An Android intent addressed to the GhostJack package only, carrying this page's https
+  // link. A custom scheme is not used: any app can claim one and would receive the key.
+  // Without GhostJack installed, Chrome follows the fallback back to this page (key in the
+  // fragment, which never reaches a server) instead of opening a store.
+  var open = document.getElementById('open');
+  if (/Android/i.test(navigator.userAgent)) {
+    var back = location.origin + location.pathname + '#key=' + encodeURIComponent(key);
+    open.href = 'intent://shogunlabs.github.io/ghostjack-pc/premium/?key=' +
+      encodeURIComponent(key) + '#Intent;scheme=https;package=com.shogunlabs.ghostjack;' +
+      'S.browser_fallback_url=' + encodeURIComponent(back) + ';end';
+  } else {
+    open.hidden = true;
+  }
   document.getElementById('key').textContent = key;
   document.getElementById('have').hidden = false;
   document.getElementById('copy').onclick = function () {
     var b = this;
     navigator.clipboard.writeText(key).then(function () { b.textContent = 'Copied'; });
   };
-  // Try once without a tap; the button is there if the browser blocks it.
-  setTimeout(function () { location.href = link; }, 300);
 })();
 </script>
 </main>
