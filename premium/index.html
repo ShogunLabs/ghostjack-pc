@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<meta name="referrer" content="no-referrer">
+<title>GhostJack Premium</title>
+<link rel="icon" href="../assets/favicon.png">
+<style>
+:root{--bg:#fbfaf6;--surface:#fff;--ink:#161616;--muted:#5b5f66;--line:#e6e4dc;--accent:#007a66;--on:#fff}
+@media (prefers-color-scheme:dark){:root{--bg:#0f1011;--surface:#17191c;--ink:#f4f4f1;--muted:#a3a6ad;--line:#2a2d32;--accent:#35c9ad;--on:#0f1011}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 system-ui,"Segoe UI",Roboto,sans-serif}
+main{max-width:520px;margin:0 auto;padding:48px 20px}
+h1{font-size:30px;line-height:1.15;letter-spacing:-.03em;margin:0 0 8px}
+p{color:var(--muted);margin:0 0 18px}
+.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}
+.btn{display:block;text-align:center;background:var(--accent);color:var(--on);font-weight:700;text-decoration:none;padding:14px 20px;border-radius:999px;margin-top:8px;border:0;font-size:17px;width:100%;cursor:pointer}
+.btn.ghost{background:transparent;color:var(--accent);border:1px solid var(--line)}
+[hidden]{display:none!important}
+a{color:var(--accent)}
+code{font-family:ui-monospace,Consolas,monospace;font-size:15px;word-break:break-all}
+</style>
+</head>
+<body>
+<main>
+<h1 id="title">Thank you</h1>
+<div class="card">
+  <div id="have" hidden>
+    <p>Your payment went through. Tap the button to unlock Premium in GhostJack.</p>
+    <a id="open" class="btn" href="#">Open GhostJack</a>
+    <p style="margin-top:20px;font-size:15px">Your licence key, also in your purchase email:</p>
+    <p><code id="key"></code></p>
+    <button id="copy" class="btn ghost" type="button">Copy key</button>
+    <p style="margin-top:20px;font-size:15px">If the app does not open, open GhostJack, tap any Premium feature, then <b>Enter licence key</b> and paste it.</p>
+  </div>
+  <div id="failed" hidden>
+    <p>The payment did not complete, so nothing was charged for Premium. You can try again from the app.</p>
+  </div>
+  <div id="none" hidden>
+    <p>This page is where GhostJack Premium purchases end. Buy Premium from the GhostJack Android app. Your licence key is in your purchase email: in the app, tap any Premium feature, then <b>Enter licence key</b>.</p>
+  </div>
+  <p style="margin-top:20px;font-size:15px">Questions or a refund: <a href="mailto:reachoutneerajkumar@gmail.com">reachoutneerajkumar@gmail.com</a>.</p>
+</div>
+<script>
+(function () {
+  var q = new URLSearchParams(location.search);
+  var h = new URLSearchParams(location.hash.replace(/^#/, ''));
+  var key = (q.get('license_key') || h.get('key') || '').split(',')[0].trim();
+  var status = q.get('status');
+  // Take the key out of the address bar and browser history.
+  if (location.search || location.hash) history.replaceState(null, '', location.pathname);
+  if (status && status !== 'succeeded' && !key) {
+    document.getElementById('title').textContent = 'Payment not completed';
+    document.getElementById('failed').hidden = false;
+    return;
+  }
+  if (!/^[A-Za-z0-9._-]{4,200}$/.test(key)) {
+    document.getElementById('title').textContent = 'GhostJack Premium';
+    document.getElementById('none').hidden = false;
+    return;
+  }
+  var link = 'ghostjack-audio://premium#key=' + encodeURIComponent(key);
+  document.getElementById('open').href = link;
+  document.getElementById('key').textContent = key;
+  document.getElementById('have').hidden = false;
+  document.getElementById('copy').onclick = function () {
+    var b = this;
+    navigator.clipboard.writeText(key).then(function () { b.textContent = 'Copied'; });
+  };
+  // Try once without a tap; the button is there if the browser blocks it.
+  setTimeout(function () { location.href = link; }, 300);
+})();
+</script>
+</main>
+</body>
+</html>
