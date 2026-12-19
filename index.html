@@ -80,6 +80,12 @@ h2{font-size:clamp(30px,4.6vw,52px);line-height:1.08;letter-spacing:-.03em;font-
 
 .dl{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
 @media (max-width:860px){.dl{grid-template-columns:1fr}}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+@media (max-width:860px){.plans{grid-template-columns:1fr}}
+.plan h3{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
+.price{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:10px 0 2px}
+.plan ul{margin:16px 0 0;padding-left:20px;color:var(--muted)}
+.plan li{margin:6px 0}
 .big{background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:34px}
 .big h3{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}
 .big p{margin:0 0 22px;color:var(--muted)}
@@ -108,6 +114,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
     <nav aria-label="Main">
       <a class="hide" href="#how">How it works</a>
       <a class="hide" href="#features">Features</a>
+      <a class="hide" href="#pricing">Pricing</a>
       <a class="hide" href="#faq">FAQ</a>
       <a class="btn sm" href="#download">Download</a>
     </nav>
@@ -167,6 +174,45 @@ footer a{color:var(--ink);text-underline-offset:3px}
     </div>
   </section>
 
+  <section id="pricing">
+    <div class="wrap">
+      <p class="kicker">Pricing</p>
+      <h2>Free to use. One payment for Premium.</h2>
+      <p class="sub">The Windows app is free. The Android app is free with ads. Premium is a one-time purchase in the Android app, with no subscription.</p>
+      <div class="plans">
+        <div class="card plan">
+          <h3>Free</h3>
+          <div class="price">US$0</div>
+          <ul>
+            <li>Stream your PC's sound to one phone over Wi-Fi or USB</li>
+            <li>All four delay modes</li>
+            <li>Phone-only or phone-and-PC sound</li>
+            <li>Remote control of your PC's media</li>
+            <li>Ads in the Android app</li>
+          </ul>
+        </div>
+        <div class="card plan">
+          <h3>Premium</h3>
+          <div class="price">US$3.99</div>
+          <p style="margin:0">One-time payment. Shown in your currency at checkout; taxes are calculated at checkout.</p>
+          <ul>
+            <li>No ads</li>
+            <li>Mixer: choose which apps are streamed, with per-app volume and mute</li>
+            <li>Equalizer, loudness normalization and master gain</li>
+            <li>Custom buffer and codec choice</li>
+            <li>Choose which media app the buttons control</li>
+            <li>Several phones at once (each extra phone needs its own Premium)</li>
+          </ul>
+        </div>
+      </div>
+      <div class="rows" style="margin-top:36px">
+        <div class="row"><b>How you get it</b><span>Buy in the GhostJack Android app. Payment is handled by Dodo Payments, our reseller and merchant of record, by UPI or card. You receive a licence key by email, and the app unlocks Premium right away.</span></div>
+        <div class="row"><b>One phone at a time</b><span>A licence is active on one phone at a time. Enter your key on a new phone and Premium moves there; the old phone goes back to Free.</span></div>
+        <div class="row"><b>Refunds</b><span>All sales are final, with the exceptions in the <a href="refunds/">refund policy</a>.</span></div>
+      </div>
+    </div>
+  </section>
+
   <section id="download">
     <div class="wrap">
       <p class="kicker">Download</p>
@@ -201,7 +247,7 @@ footer a{color:var(--ink);text-underline-offset:3px}
       <div>
         <details><summary>Do I need the Android app too?</summary><p>Yes. GhostJack has two parts: this Windows app, which sends the sound, and the Android app, which plays it. The Android app is on its way to the stores, and this page will link it when it is live.</p></details>
         <details><summary>Does it work over the internet?</summary><p>Not yet. Your phone and PC need to be on the same Wi-Fi network, or joined by a USB cable. Streaming from anywhere is planned for later.</p></details>
-        <details><summary>Is it free? Are there ads?</summary><p>The Windows app is free with no ads. The Android app is free and shows ads. A paid option to remove them and unlock extra features is planned.</p></details>
+        <details><summary>Is it free? Are there ads?</summary><p>The Windows app is free with no ads. The Android app is free and shows ads. Premium removes the ads and unlocks extra features for a one-time US$3.99. See <a href="#pricing">Pricing</a>.</p></details>
         <details><summary>What happens to my audio?</summary><p>It goes from your PC to your phone, encrypted, and is played and discarded. It is never recorded, uploaded or sent to us. Read the <a href="https://shogunlabs.github.io/ghostjack-privacy/">privacy policy</a>.</p></details>
         <details><summary>Does it work on Mac, Linux or iPhone?</summary><p>No. Today it is Windows to Android only.</p></details>
         <details><summary>Who makes it?</summary><p>ShogunLabs. GhostJack is built on <a href="https://github.com/MengBad/lan-audio">lan-audio</a> by MengBad, released under the MIT licence.</p></details>
@@ -217,6 +263,9 @@ footer a{color:var(--ink);text-underline-offset:3px}
       <div>Keep the wire. Lose the distance.</div>
     </div>
     <div>
+      <div><a href="#pricing">Pricing</a></div>
+      <div><a href="terms/">Terms of sale</a></div>
+      <div><a href="refunds/">Refund policy</a></div>
       <div><a href="https://shogunlabs.github.io/ghostjack-privacy/">Privacy policy</a></div>
       <div><a href="https://github.com/ShogunLabs/ghostjack-pc/releases">All releases</a></div>
       <div><a href="mailto:reachoutneerajkumar@gmail.com">reachoutneerajkumar@gmail.com</a></div>
