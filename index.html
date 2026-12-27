@@ -112,6 +112,15 @@
 .sum button.ok{color:var(--on-teal);background:var(--teal);border-color:var(--teal)}
 .get details p{font-size:13.5px}
 .get summary{font-size:13.5px;padding:12px 0}
+.pipe{display:block;height:6px;position:relative;background:radial-gradient(circle,var(--line2) 1.2px,transparent 1.7px) 0 0/8px 6px}
+.pipe b{position:absolute;inset:0;background:radial-gradient(circle,var(--teal) 1.4px,transparent 1.9px) 0 0/8px 6px;clip-path:inset(0 var(--r,0%) 0 0)}
+.pipe i{position:absolute;top:0;left:0;width:8px;height:6px;background:radial-gradient(circle,var(--ink) 2px,transparent 2.6px);transform:translateX(var(--x,-8px))}
+.get .btn::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:repeating-linear-gradient(90deg,var(--on-teal) 0 4px,transparent 4px 8px);opacity:0;transition:opacity calc(var(--tick)*6)}
+.get .btn:hover::after,.get .btn:focus-visible::after{opacity:.55;animation:flow calc(var(--tick)*16) steps(8) infinite}
+@keyframes flow{to{background-position:8px 0}}
+.sum .hash .ch{color:var(--teal)}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+@media (prefers-reduced-motion:reduce){.get .btn:hover::after,.get .btn:focus-visible::after{animation:none}}
 @media (max-width:760px){.get{grid-template-columns:1fr}.get > div + div{border-left:0;border-top:1px solid var(--line)}}
 
 @media (max-width:980px){
@@ -140,7 +149,7 @@
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="22" height="22">GhostJack</a>
+    <a class="brand" href="#top"><img src="assets/icon-128.png" alt="" width="22" height="22">GhostJack</a>
     <nav aria-label="main">
       <a class="opt" href="#how">how it works</a>
       <a class="opt" href="#modes">delay</a>
@@ -155,7 +164,7 @@
   <section class="hero" id="top">
     <div class="wrap">
       <div class="pitch" id="thesis">
-        <h1 class="word"><img src="assets/icon.png" alt="" width="54" height="54">GhostJack</h1>
+        <h1 class="word"><img src="assets/icon-128.png" alt="" width="54" height="54">GhostJack</h1>
         <p class="thesis">keep the <mark class="sweep" data-t="wire.">wire.</mark><br>lose the <mark class="sweep" data-t="distance.">distance.</mark></p>
         <p class="sub">your Windows PC's sound plays on your Android phone, over Wi-Fi or USB. encrypted, with no account and no server in between.</p>
         <div class="dls">
@@ -333,6 +342,7 @@
         <div>
           <h3>windows app</h3>
           <p class="note" style="margin:0">Windows 10 or 11, 64-bit. MSI installer, 5.1 MB.</p>
+          <span class="pipe" aria-hidden="true"><b></b><i></i></span>
           <a class="btn" href="https://github.com/ShogunLabs/ghostjack-pc/releases/download/v1.0.1/GhostJack-1.0.1-x64.msi"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M6 0h2v8.6l3.3-3.3 1.4 1.4L7 12.4 1.3 6.7l1.4-1.4L6 8.6zM1 12.6h12V14H1z" fill="currentColor"/></svg>GhostJack-1.0.1-x64.msi</a>
           <div class="sum"><span>sha-256</span><code class="hash">2091d3c3da0b0ad6274a78b7a392b12d9a9cb0ceac34c204dfbecdbff9b5d41b</code><button type="button" data-copy>copy</button></div>
           <div>
@@ -343,6 +353,7 @@
         <div>
           <h3>android app</h3>
           <p class="note" style="margin:0">Android 7 or later. APK, 39.5 MB. free, no ads.</p>
+          <span class="pipe" aria-hidden="true"><b></b><i></i></span>
           <a class="btn" href="https://github.com/ShogunLabs/ghostjack-pc/releases/download/v1.0.1/GhostJack-1.0.1.apk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M6 0h2v8.6l3.3-3.3 1.4 1.4L7 12.4 1.3 6.7l1.4-1.4L6 8.6zM1 12.6h12V14H1z" fill="currentColor"/></svg>GhostJack-1.0.1.apk</a>
           <div class="sum"><span>sha-256</span><code class="hash">68ef27e4755b58d141adcddc1b4b6131827c45cdbe8a526b2ba19934c933bda8</code><button type="button" data-copy>copy</button></div>
         </div>
@@ -370,7 +381,7 @@
 <footer class="foot">
   <div class="wrap">
     <div>
-      <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="22" height="22">GhostJack</a>
+      <a class="brand" href="#top"><img src="assets/icon-128.png" alt="" width="22" height="22">GhostJack</a>
       <p class="line">keep the wire. lose the distance.</p>
     </div>
     <ul>

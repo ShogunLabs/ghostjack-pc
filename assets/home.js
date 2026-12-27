@@ -485,8 +485,54 @@
   }
 
   /* ---------- copy a checksum ---------- */
+  /* ---------- downloads: the file arrives in packets, its checksum resolves ---------- */
+  const HEX = '0123456789abcdef';
+  $$('.get > div').forEach((card, n) => {
+    const pipe = $('.pipe', card), code = $('.hash', card);
+    if (!pipe || !code) return;
+    const h = code.textContent.trim();
+    code.dataset.h = h;
+    if (still) return;
+    // the real checksum stays readable to assistive tech; the moving copy is decoration
+    code.textContent = '';
+    const real = document.createElement('span'); real.className = 'sr'; real.textContent = h;
+    const face = document.createElement('span'); face.setAttribute('aria-hidden', 'true');
+    code.append(real, face);
+    const fill = tween(100), FILL = 36, DECODE = 56;
+    let t = 0, x = -1, wait = 0, done = false;
+    const cells = () => Math.max(1, Math.floor(pipe.clientWidth / 8));
+    enlist(card, {
+      tick() {
+        if (t === 0) fill.to(0, FILL, k => Math.round(ease(k) * cells()) / cells());
+        t++; fill.step();
+        if (!done && t > n * 6) {
+          const shown = Math.min(h.length, Math.floor((t - n * 6) * h.length / DECODE));
+          if (t % 2 === 0 || shown === h.length) {
+            let out = h.slice(0, shown);
+            for (let i = shown; i < h.length; i++) out += HEX[(Math.random() * 16) | 0];
+            face.innerHTML = '';
+            face.append(h.slice(0, shown));
+            if (shown < h.length) { const ch = document.createElement('span'); ch.className = 'ch'; ch.textContent = out.slice(shown); face.append(ch); }
+          }
+          if (shown === h.length) done = true;
+        }
+        // after it has arrived, one packet keeps crossing, on the same clock
+        if (t > FILL + 10) {
+          if (wait > 0) wait--;
+          else if (++x >= cells()) { x = -1; wait = 70 + n * 25; }
+        }
+      },
+      draw(k) {
+        pipe.style.setProperty('--r', fill.at(k).toFixed(2) + '%');
+        pipe.style.setProperty('--x', (x < 0 ? -8 : x * 8) + 'px');
+      },
+      busy() { return true; }
+    });
+  });
+
   $$('[data-copy]').forEach(b => b.addEventListener('click', () => {
-    const h = b.previousElementSibling.textContent.trim();
+    const code = b.previousElementSibling;
+    const h = code.dataset.h || code.textContent.trim();
     const done = () => { b.textContent = 'copied'; b.classList.add('ok'); setTimeout(() => { b.textContent = 'copy'; b.classList.remove('ok'); }, 1600); };
     if (navigator.clipboard) navigator.clipboard.writeText(h).then(done, () => getSelection().selectAllChildren(b.previousElementSibling));
     else getSelection().selectAllChildren(b.previousElementSibling);
