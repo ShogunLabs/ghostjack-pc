@@ -1,0 +1,389 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-27T13:48:07+00:00",
+  "title": "Design System: GhostJack",
+  "extensions": {
+    "colorMeta": {
+      "ground": {
+        "role": "neutral",
+        "displayName": "Ground",
+        "canonical": "#0a0b0b",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#111413",
+          "#232827",
+          "#353b39",
+          "#5c6360",
+          "#8a918e",
+          "#c4cac7",
+          "#eef1ef"
+        ]
+      },
+      "raise": {
+        "role": "neutral",
+        "displayName": "Raise",
+        "canonical": "#111413",
+        "tonalRamp": [
+          "#0a0b0b",
+          "#111413",
+          "#232827",
+          "#353b39",
+          "#5c6360",
+          "#8a918e",
+          "#c4cac7",
+          "#eef1ef"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "canonical": "#e9ecea",
+        "tonalRamp": [
+          "#1f2221",
+          "#3a3e3c",
+          "#565b59",
+          "#747a77",
+          "#959b98",
+          "#b8bdbb",
+          "#d4dad7",
+          "#e9ecea"
+        ]
+      },
+      "dim": {
+        "role": "neutral",
+        "displayName": "Dim",
+        "canonical": "#a3aaa7",
+        "tonalRamp": [
+          "#1f2221",
+          "#3a3e3c",
+          "#565b59",
+          "#747a77",
+          "#8a918e",
+          "#a3aaa7",
+          "#c4cac7",
+          "#e9ecea"
+        ]
+      },
+      "mute": {
+        "role": "neutral",
+        "displayName": "Mute",
+        "canonical": "#8a918e",
+        "tonalRamp": [
+          "#1f2221",
+          "#3a3e3c",
+          "#565b59",
+          "#747a77",
+          "#8a918e",
+          "#a3aaa7",
+          "#c4cac7",
+          "#e9ecea"
+        ]
+      },
+      "line": {
+        "role": "neutral",
+        "displayName": "Line",
+        "canonical": "#232827",
+        "tonalRamp": [
+          "#111413",
+          "#1a1e1d",
+          "#232827",
+          "#2c3230",
+          "#353b39",
+          "#4a514e",
+          "#8a918e",
+          "#e9ecea"
+        ]
+      },
+      "line-strong": {
+        "role": "neutral",
+        "displayName": "Line Strong",
+        "canonical": "#353b39",
+        "tonalRamp": [
+          "#111413",
+          "#1a1e1d",
+          "#232827",
+          "#2c3230",
+          "#353b39",
+          "#4a514e",
+          "#8a918e",
+          "#e9ecea"
+        ]
+      },
+      "signal-teal": {
+        "role": "primary",
+        "displayName": "Signal Teal",
+        "canonical": "#00d4aa",
+        "tonalRamp": [
+          "#021d17",
+          "#063b30",
+          "#0a5e4d",
+          "#0b856c",
+          "#00ad8b",
+          "#00d4aa",
+          "#7de8d1",
+          "#d3f7ef"
+        ]
+      },
+      "on-teal": {
+        "role": "primary",
+        "displayName": "On Teal",
+        "canonical": "#021d17",
+        "tonalRamp": [
+          "#021d17",
+          "#063b30",
+          "#0a5e4d",
+          "#0b856c",
+          "#00ad8b",
+          "#00d4aa",
+          "#7de8d1",
+          "#d3f7ef"
+        ]
+      },
+      "canvas-ink": {
+        "role": "neutral",
+        "displayName": "Canvas Ink",
+        "canonical": "#d4dad7 (rgb 212 218 215, set in home.js)",
+        "tonalRamp": [
+          "#1f2221",
+          "#3a3e3c",
+          "#565b59",
+          "#747a77",
+          "#959b98",
+          "#b8bdbb",
+          "#d4dad7",
+          "#e9ecea"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "wordmark": {
+        "displayName": "Wordmark",
+        "purpose": "GhostJack mark and name in the hero only."
+      },
+      "thesis": {
+        "displayName": "Thesis",
+        "purpose": "The two-line lowercase promise with highlighter tags."
+      },
+      "readout": {
+        "displayName": "Readout",
+        "purpose": "Measured numbers and prices; tabular, rolls digit by digit."
+      },
+      "doc-title": {
+        "displayName": "Document Title",
+        "purpose": "h1 on terms, refunds, pair and premium."
+      },
+      "rail-heading": {
+        "displayName": "Rail Heading",
+        "purpose": "Section name in the left rail."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Rail descriptions, nav, tabs, meter rows, footer."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Leader-line labels, captions, checksums, measurement notes."
+      }
+    },
+    "shadows": [
+      {
+        "name": "spotlight-scrim",
+        "value": "0 0 0 100vmax rgba(10,11,11,.55)",
+        "purpose": "Dims a screenshot around the pairing spotlight. Not elevation; the system has no elevation shadows."
+      }
+    ],
+    "motion": [
+      {
+        "name": "tick",
+        "value": "20ms",
+        "purpose": "The packet clock. Every duration is a multiple; script advances only on whole ticks."
+      },
+      {
+        "name": "color-hover",
+        "value": "calc(var(--tick)*6) to calc(var(--tick)*8), linear",
+        "purpose": "Colour cross-fades on links and buttons."
+      },
+      {
+        "name": "stepped-move",
+        "value": "calc(var(--tick)*N) steps(N/2 to N)",
+        "purpose": "Any movement, reveal or size change: tab pen 10 steps, highlighter sweep 10, spotlight 10, range wipe 12, label fade 12 ticks in 6 steps, toggle and arrow 8 ticks in 4 steps."
+      },
+      {
+        "name": "ease",
+        "value": "cubic-bezier(.16,1,.3,1)",
+        "purpose": "Declared token; script tweens use cubic ease-out and in-out sampled per tick."
+      },
+      {
+        "name": "pause",
+        "value": "IntersectionObserver rootMargin 40px; visibilitychange",
+        "purpose": "Clock stops off screen, in hidden tabs and when nothing is busy."
+      },
+      {
+        "name": "reduced-motion",
+        "value": "prefers-reduced-motion: reduce",
+        "purpose": "No CSS animation or transition; scripted pieces render their final, frozen state."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "xs",
+        "value": "420px"
+      },
+      {
+        "name": "rows",
+        "value": "640px"
+      },
+      {
+        "name": "bar",
+        "value": "720px"
+      },
+      {
+        "name": "panels",
+        "value": "760px"
+      },
+      {
+        "name": "rail",
+        "value": "860px"
+      },
+      {
+        "name": "hero",
+        "value": "980px"
+      }
+    ],
+    "dither": {
+      "matrix": "8x8 Bayer, threshold (v+0.5)/64",
+      "process": "paint hardware in grey on an offscreen canvas, then threshold luminance x level against the matrix into Canvas Ink pixels; render at half resolution with image-rendering:pixelated",
+      "teal": "sound only: packets, waveform, level bars, the dissolving cable"
+    }
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The primary action and each download: teal block, dark text, square.",
+      "html": "<a class=\"ds-btn\" href=\"#\">Windows app <svg viewBox=\"0 0 14 14\" aria-hidden=\"true\"><path d=\"M7 1v9M3 6l4 4 4-4M2 13h10\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.6\"/></svg></a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:10px 18px;font:500 15px/1.2 \"DM Mono\",ui-monospace,Consolas,monospace;color:#021d17;background:#00d4aa;border:1px solid #00d4aa;text-decoration:none;transition:background 120ms,color 120ms}.ds-btn svg{width:14px;height:14px;transition:transform 160ms steps(4)}.ds-btn:hover{background:#e9ecea;border-color:#e9ecea}.ds-btn:hover svg{transform:translateY(2px)}.ds-btn:focus-visible{outline:2px solid #00d4aa;outline-offset:3px}.ds-btn:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Secondary action: Line Strong border, teal text.",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">release page and checksums</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;min-height:46px;padding:10px 18px;font:500 15px/1.2 \"DM Mono\",ui-monospace,Consolas,monospace;color:#00d4aa;background:transparent;border:1px solid #353b39;text-decoration:none;transition:color 120ms,border-color 120ms}.ds-btn-ghost:hover{color:#e9ecea;border-color:#e9ecea}.ds-btn-ghost:focus-visible{outline:2px solid #00d4aa;outline-offset:3px}.ds-btn-ghost:active{transform:translateY(1px)}"
+    },
+    {
+      "name": "Highlighter Tag",
+      "kind": "chip",
+      "refersTo": "highlighter-tag",
+      "description": "Teal block behind a key word; thesis words and premium/beta flags.",
+      "html": "<p class=\"ds-thesis\">keep the <mark class=\"ds-tag\">wire.</mark><br>lose the <mark class=\"ds-tag\">distance.</mark></p>",
+      "css": ".ds-thesis{margin:0;font:400 27px/1.5 \"DM Mono\",ui-monospace,Consolas,monospace;letter-spacing:-.02em;color:#e9ecea;background:#0a0b0b;padding:16px}.ds-tag{color:#021d17;background:#00d4aa;padding:0 .28em;margin:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}"
+    },
+    {
+      "name": "Top Bar",
+      "kind": "nav",
+      "refersTo": "nav-download",
+      "description": "52px sticky bar: wordmark left, dim links right, teal download block.",
+      "html": "<nav class=\"ds-bar\"><a class=\"ds-brand\" href=\"#\">GhostJack</a><span class=\"ds-links\"><a href=\"#\">how it works</a><a href=\"#\">pricing</a><a class=\"ds-go\" href=\"#\">download</a></span></nav>",
+      "css": ".ds-bar{display:flex;align-items:center;justify-content:space-between;height:52px;padding:0 32px;background:rgba(10,11,11,.92);border-bottom:1px solid #232827;font-family:\"DM Mono\",ui-monospace,Consolas,monospace}.ds-brand{color:#e9ecea;font-weight:500;text-decoration:none;letter-spacing:-.01em}.ds-links{display:flex;gap:22px;font-size:13px}.ds-links a{color:#a3aaa7;text-decoration:none;transition:color 160ms}.ds-links a:hover{color:#00d4aa}.ds-links a:focus-visible,.ds-brand:focus-visible{outline:2px solid #00d4aa;outline-offset:3px}.ds-links .ds-go{color:#021d17;background:#00d4aa;padding:3px 10px}.ds-links .ds-go:hover{color:#021d17;background:#e9ecea}"
+    },
+    {
+      "name": "Tabs",
+      "kind": "nav",
+      "refersTo": "tab",
+      "description": "Lowercase tabs on 2px rails; the selected rail turns teal, drawn in 10 steps.",
+      "html": "<div class=\"ds-tabs\" role=\"tablist\"><button role=\"tab\" aria-selected=\"true\">ultra</button><button role=\"tab\" aria-selected=\"false\">low</button><button role=\"tab\" aria-selected=\"false\">balanced</button><button role=\"tab\" aria-selected=\"false\">hq</button></div>",
+      "css": ".ds-tabs{display:flex;gap:4px 20px;font:13px \"DM Mono\",ui-monospace,Consolas,monospace}.ds-tabs button{font:inherit;color:#8a918e;background:none;border:0;padding:4px 0 7px;cursor:pointer;position:relative}.ds-tabs button::after{content:\"\";position:absolute;left:0;right:0;bottom:0;height:2px;background:#353b39;transform-origin:left}.ds-tabs button:hover,.ds-tabs button[aria-selected=true]{color:#e9ecea}.ds-tabs button[aria-selected=true]::after{background:#00d4aa;animation:ds-pen 200ms steps(10)}.ds-tabs button:focus-visible{outline:2px solid #00d4aa;outline-offset:3px}@keyframes ds-pen{from{transform:scaleX(0)}}"
+    },
+    {
+      "name": "Mode Meter",
+      "kind": "custom",
+      "description": "Signature: measured ranges as hatched bars on one 0-160 ms axis, selected range in teal.",
+      "html": "<div class=\"ds-meter\"><span class=\"ds-k\">network round trip</span><div class=\"ds-track\"><i class=\"ds-rt\" style=\"left:1.9%;width:2.5%\"></i></div><span class=\"ds-k ds-on\">ultra buffer</span><div class=\"ds-track\"><i class=\"ds-sel\" style=\"left:35%;width:17.5%\"></i></div><span class=\"ds-k\">hq buffer</span><div class=\"ds-track\"><i style=\"left:50%;width:25%\"></i></div><div class=\"ds-axis\"><span>0</span><span>80</span><span>160 ms</span></div></div>",
+      "css": ".ds-meter{display:grid;grid-template-columns:auto 1fr;gap:0 18px;align-items:center;font:13px \"DM Mono\",ui-monospace,Consolas,monospace;background:#0a0b0b;padding:16px}.ds-k{color:#8a918e;padding:9px 0}.ds-on{color:#e9ecea}.ds-track{position:relative;height:16px;border-left:1px solid #353b39}.ds-track::before{content:\"\";position:absolute;left:0;right:0;top:50%;border-top:1px dashed #232827}.ds-track i{position:absolute;top:0;bottom:0;background:repeating-linear-gradient(-45deg,#353b39 0 2px,transparent 2px 5px);border:1px solid #353b39}.ds-track i.ds-rt{background:#00d4aa;border-color:#00d4aa}.ds-track i.ds-sel{background:repeating-linear-gradient(-45deg,#00d4aa 0 2px,transparent 2px 5px);border-color:#00d4aa}.ds-axis{grid-column:2;display:flex;justify-content:space-between;color:#8a918e;font-size:11px;border-top:1px solid #353b39;padding-top:6px}"
+    },
+    {
+      "name": "Plan Panel",
+      "kind": "card",
+      "refersTo": "panel",
+      "description": "Bordered, unfilled panel with readout-voice price and hatched-square list markers.",
+      "html": "<div class=\"ds-plan\"><h3>premium</h3><p class=\"ds-price\">₹199<small>in India</small></p><ul><li>several phones at once</li><li>equalizer and master gain</li></ul></div>",
+      "css": ".ds-plan{border:1px solid #232827;padding:26px 28px;font:15px/1.65 \"DM Mono\",ui-monospace,Consolas,monospace;color:#e9ecea;background:#0a0b0b}.ds-plan h3{font-size:15px;font-weight:500;margin:0 0 6px}.ds-price{font-size:40px;letter-spacing:-.03em;line-height:1.1;margin:6px 0 4px}.ds-price small{font-size:13px;color:#a3aaa7;letter-spacing:0;margin-left:6px}.ds-plan ul{list-style:none;margin:18px 0 0;padding:0;color:#a3aaa7}.ds-plan li{padding:7px 0 7px 20px;border-top:1px solid #232827;position:relative}.ds-plan li::before{content:\"\";position:absolute;left:2px;top:15px;width:8px;height:8px;background:repeating-linear-gradient(-45deg,#00d4aa 0 1px,transparent 1px 3px);border:1px solid #00d4aa}"
+    },
+    {
+      "name": "Question",
+      "kind": "custom",
+      "description": "details/summary with ruled edges and a stepped plus/minus toggle.",
+      "html": "<details class=\"ds-q\"><summary>is it free? are there ads?<i></i></summary><p>both apps are free and show no ads.</p></details>",
+      "css": ".ds-q{border-top:1px solid #232827;border-bottom:1px solid #232827;font:15px/1.65 \"DM Mono\",ui-monospace,Consolas,monospace;color:#e9ecea}.ds-q summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:500}.ds-q summary::-webkit-details-marker{display:none}.ds-q summary:focus-visible{outline:2px solid #00d4aa;outline-offset:3px}.ds-q i{flex:none;width:12px;height:12px;position:relative}.ds-q i::before,.ds-q i::after{content:\"\";position:absolute;left:0;top:5px;width:12px;height:2px;background:#8a918e;transition:transform 160ms steps(4)}.ds-q i::after{transform:rotate(90deg)}.ds-q[open] i::after{transform:rotate(0)}.ds-q summary:hover i::before,.ds-q summary:hover i::after{background:#00d4aa}.ds-q p{color:#a3aaa7;margin:0 0 18px;max-width:68ch}"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Patch Bay",
+    "overview": "The site is a studio signal-flow schematic drawn on a dark bench. A Windows PC and an Android phone sit on the page as 1-bit dithered drawings; a patch cable joins them, lets go, and the sound keeps arriving as teal packets. Everything else on the page reads like the labelling on that bench: one monospace face, lowercase sentences, thin rules, leader lines, hatched ranges, and one colour reserved for signal.\n\nThe ground is near-black with a faint 4px dot grain, so the page has the texture of a printed panel rather than a flat screen. Text is white and two greys. Teal is the only accent and it always means \"signal\": the words that carry the promise, the live readout, the active control, the packets on the wire. Nothing is rounded, nothing floats on a shadow, and every moving thing runs on one shared 20 ms packet clock, the product's own unit of time.\n\nThe page refuses the category default: no hero headline over a laptop mockup, no feature-card grid, no gradients, no glow, no testimonials, counts or ratings. Proof is measured numbers with their measurement label, and real app screenshots.",
+    "keyCharacteristics": [
+      "One face (DM Mono 400/500), lowercase sentences, proper nouns kept (Windows, Android, GhostJack, Premium, Wi-Fi, USB).",
+      "Near-black ground with a 4px dot grain; ink, dim and mute greys; teal only for signal.",
+      "Left rail plus demo column for every home section.",
+      "1-bit ordered-dither drawings on canvas: grey paint, then an 8x8 Bayer threshold.",
+      "Square corners, 1px rules, no shadows.",
+      "One 20 ms clock; CSS timings are multiples of it and movement is stepped."
+    ],
+    "rules": [
+      {
+        "name": "The One Lamp Rule",
+        "body": "Teal is the only hue on the site and it marks signal or the one action that matters; if an element is neither live, selected, focused nor the primary action, it is not teal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Sound Is Teal Rule",
+        "body": "In drawings, hardware and leader lines are Canvas Ink and only the sound (packets, waveforms, level bars, the cable as it dissolves) is teal.",
+        "section": "colors"
+      },
+      {
+        "name": "The Lowercase Sentence Rule",
+        "body": "Copy is written in lowercase sentences, but proper nouns, product names, units and file names keep their real case (Windows, Android, Premium, Wi-Fi, TCP 39991, GhostJack-1.0.1-x64.msi). Never set text in all caps.",
+        "section": "typography"
+      },
+      {
+        "name": "The Measured Label Rule",
+        "body": "Every measured number travels with its label, \"measured on one home Wi-Fi network, vivo I2011, Dec 2026\", in the same view as the number.",
+        "section": "typography"
+      },
+      {
+        "name": "The Bench Is Flat Rule",
+        "body": "Nothing floats. Separate with a 1px rule or a step in grey, never with a shadow, glow or gradient surface.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "**Do** keep teal (#00d4aa) to signal: highlighter tags, the primary action, the selected control, live readouts and sound in drawings.",
+      "**Do** set every word in DM Mono, in lowercase sentences that keep proper nouns, units and file names in their real case.",
+      "**Do** build each home section as a left rail (name plus one or two Dim lines, max 30ch) beside a demo column, separated by a 1px Line top border and 96px padding.",
+      "**Do** draw hardware as grey paint thresholded through the 8x8 Bayer matrix, in Canvas Ink, with labels on leader lines.",
+      "**Do** show measured ranges as hatched bars on one shared axis, and put \"measured on one home Wi-Fi network, vivo I2011, Dec 2026\" in the same view as any measured number.",
+      "**Do** time motion in 20 ms ticks, step any movement with `steps()`, pause off screen and in hidden tabs, and render the final state under reduced motion.",
+      "**Do** give every interactive element the 2px teal focus outline at 3px offset, and keep text contrast at Mute (#8a918e) or brighter on the ground."
+    ],
+    "donts": [
+      "**Don't** add a second accent colour, a gradient surface, a glow or a drop shadow.",
+      "**Don't** round corners; every shape is square.",
+      "**Don't** add a second font family, set text in all caps, or add small uppercase labels above headings.",
+      "**Don't** use teal for hardware outlines or leader lines; in drawings, teal is the sound.",
+      "**Don't** run an animation on its own timer or with free easing on position; join the packet clock.",
+      "**Don't** show a speed or delay figure without its measurement label, and never invent counts, ratings or testimonials.",
+      "**Don't** use smooth photographic or vector illustration for hardware; drawings are 1-bit dithered."
+    ]
+  },
+  "designMdFingerprint": {
+    "algorithm": "sha256",
+    "normalization": "lf-v1",
+    "digest": "4fd56fac0ff57e26e318b8b210fd021fbf8f633c3e2373b436876d72ba167a27"
+  }
+}

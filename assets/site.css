@@ -1,0 +1,121 @@
+/* GhostJack site: one world for every page. Near-black ground, one mono face, teal as the only accent. */
+@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/dm-mono-400-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Mono";font-style:normal;font-weight:400;font-display:swap;src:url("fonts/dm-mono-400-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+@font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/dm-mono-500-latin.woff2") format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD}
+@font-face{font-family:"DM Mono";font-style:normal;font-weight:500;font-display:swap;src:url("fonts/dm-mono-500-latin-ext.woff2") format("woff2");unicode-range:U+0100-02BA,U+02BD-02C5,U+02C7-02CC,U+02CE-02D7,U+02DD-02FF,U+1E00-1E9F,U+20A0-20AB,U+20AD-20C4,U+2C60-2C7F,U+A720-A7FF}
+
+:root{
+  --bg:#0a0b0b; --raise:#111413; --ink:#e9ecea; --dim:#a3aaa7; --mute:#8a918e;
+  --line:#232827; --line2:#353b39; --teal:#00d4aa; --on-teal:#021d17;
+  --mono:"DM Mono",ui-monospace,"Cascadia Mono",Consolas,monospace;
+  --tick:20ms; --ease:cubic-bezier(.16,1,.3,1);
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%;scrollbar-color:var(--line2) var(--bg)}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.65 var(--mono);font-variant-numeric:tabular-nums;
+  background-image:radial-gradient(rgba(233,236,234,.045) .6px,transparent .9px);background-size:4px 4px}
+::selection{background:var(--teal);color:var(--on-teal)}
+a{color:var(--ink);text-decoration-color:var(--line2);text-underline-offset:4px;text-decoration-thickness:1px;transition:color calc(var(--tick)*8),text-decoration-color calc(var(--tick)*8)}
+a:hover{color:var(--teal);text-decoration-color:var(--teal)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:3px}
+b,strong{font-weight:500;color:var(--ink)}
+p{margin:0 0 1em}
+h1,h2,h3{font-weight:500;margin:0;letter-spacing:-.01em}
+code,.hash{font-family:var(--mono);font-size:.92em;color:var(--ink);overflow-wrap:anywhere}
+.wrap{max-width:1240px;margin:0 auto;padding:0 32px}
+.dim{color:var(--dim)} .mute{color:var(--mute)}
+.skip{position:absolute;left:-999px;top:8px;background:var(--teal);color:var(--on-teal);padding:6px 10px;z-index:30}
+.skip:focus{left:8px}
+.skip:hover{color:var(--on-teal)}
+
+/* highlighter tag: teal block, dark text; .sweep draws it like a pen stroke */
+mark,.tag{color:var(--on-teal);background:var(--teal);padding:0 .28em;margin:0 .04em;-webkit-box-decoration-break:clone;box-decoration-break:clone}
+/* before the stroke: teal words on the ground; the stroke is a copy that is uncovered left to right */
+.js mark.sweep{position:relative;display:inline-block;line-height:1.3;color:var(--teal);background:transparent}
+.js mark.sweep::after{content:attr(data-t);content:attr(data-t) / "";position:absolute;inset:0;padding:0 .28em;color:var(--on-teal);background:var(--teal);clip-path:inset(0 100% 0 0)}
+.js mark.sweep.on::after{clip-path:inset(0 0 0 0);transition:clip-path calc(var(--tick)*10) steps(10)}
+
+/* top bar */
+.bar{position:sticky;top:0;z-index:20;background:rgba(10,11,11,.92);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:52px;gap:16px}
+.brand{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:500;letter-spacing:-.01em}
+.brand img,.word img{display:block;clip-path:inset(9% round 20%)}
+.brand img{width:22px;height:22px}
+.bar nav{display:flex;align-items:center;gap:22px;font-size:13px}
+.bar nav a{text-decoration:none;color:var(--dim)}
+.bar nav a:hover{color:var(--teal)}
+.bar nav .go{color:var(--on-teal);background:var(--teal);padding:3px 10px}
+.bar nav .go:hover{color:var(--on-teal);background:var(--ink)}
+@media (max-width:720px){.bar nav .opt{display:none}.wrap{padding:0 18px}}
+
+/* buttons */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:46px;padding:10px 18px;font:500 15px/1.2 var(--mono);
+  color:var(--on-teal);background:var(--teal);border:1px solid var(--teal);text-decoration:none;cursor:pointer;position:relative;overflow:hidden;
+  transition:background calc(var(--tick)*6),color calc(var(--tick)*6)}
+.btn:hover{color:var(--on-teal);background:var(--ink);border-color:var(--ink)}
+.btn svg{width:14px;height:14px;flex:none;transition:transform calc(var(--tick)*8) steps(4)}
+.btn:hover svg{transform:translateY(2px)}
+.btn.ghost{color:var(--teal);background:transparent;border-color:var(--line2)}
+.btn.ghost:hover{color:var(--ink);border-color:var(--ink);background:transparent}
+.btn:active{transform:translateY(1px)}
+
+/* tabs: lowercase labels, active one underlined in teal */
+.tabs{display:flex;flex-wrap:wrap;gap:4px 20px;margin:0 0 22px;font-size:13px;position:relative}
+.tabs button{font:inherit;color:var(--mute);background:none;border:0;padding:4px 0 7px;cursor:pointer;position:relative}
+.tabs button::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:var(--line2);transform-origin:left}
+.tabs button:hover{color:var(--ink)}
+.tabs button[aria-selected=true]{color:var(--ink)}
+.tabs button[aria-selected=true]::after{background:var(--teal);animation:pen calc(var(--tick)*10) steps(10)}
+@keyframes pen{from{transform:scaleX(0)}}
+
+/* section grammar: a left rail (name, one or two lines) and the demo column */
+.sec{padding:96px 0;border-top:1px solid var(--line)}
+.sec .wrap{display:grid;grid-template-columns:minmax(200px,1fr) 3fr;gap:24px 56px}
+.rail h2{font-size:clamp(18px,1.7vw,22px);line-height:1.3;letter-spacing:-.02em;color:var(--ink);margin:0 0 14px}
+.rail p{color:var(--dim);font-size:13.5px;max-width:30ch}
+.lead{color:var(--dim);margin:0 0 20px}
+.lead svg{width:9px;height:9px;fill:var(--teal);margin-right:6px;vertical-align:1px}
+.note{color:var(--mute);font-size:12.5px}
+@media (max-width:860px){.sec{padding:64px 0}.sec .wrap{grid-template-columns:1fr}.rail p{max-width:60ch}}
+
+/* text rows */
+.rows{border-top:1px solid var(--line)}
+.row{display:grid;grid-template-columns:minmax(160px,1fr) 2fr;gap:6px 28px;padding:16px 0;border-bottom:1px solid var(--line)}
+.row > :first-child{color:var(--ink);font-weight:500}
+.row > :last-child{color:var(--dim);margin:0}
+@media (max-width:640px){.row{grid-template-columns:1fr}}
+
+/* questions */
+details{border-bottom:1px solid var(--line)}
+details:first-of-type{border-top:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;align-items:center;gap:16px;padding:16px 0;font-weight:500}
+summary::-webkit-details-marker{display:none}
+summary i{flex:none;width:12px;height:12px;position:relative}
+summary i::before,summary i::after{content:"";position:absolute;left:0;top:5px;width:12px;height:2px;background:var(--mute);transition:transform calc(var(--tick)*8) steps(4)}
+summary i::after{transform:rotate(90deg)}
+details[open] summary i::after{transform:rotate(0)}
+summary:hover i::before,summary:hover i::after{background:var(--teal)}
+details p{color:var(--dim);margin:0 0 18px;max-width:68ch}
+
+/* footer */
+.foot{border-top:1px solid var(--line);padding:48px 0 64px;font-size:13px;color:var(--dim)}
+.foot .wrap{display:grid;grid-template-columns:1fr 1fr 1.3fr;gap:28px}
+.foot ul{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.foot .line{margin-top:8px}
+@media (max-width:760px){.foot .wrap{grid-template-columns:1fr}}
+
+/* plain document pages (terms, refunds, pair, premium) */
+.doc{max-width:760px;margin:0 auto;padding:56px 32px 80px}
+.doc h1{font-size:clamp(26px,4vw,34px);line-height:1.15;letter-spacing:-.03em;margin:0 0 10px}
+.doc h2{font-size:15px;margin:40px 0 8px}
+.doc p,.doc li{color:var(--dim)}
+.doc ul{padding-left:20px}
+.doc li{margin:6px 0}
+.doc li::marker{color:var(--teal)}
+@media (max-width:720px){.doc{padding:40px 18px 64px}}
+
+@media (prefers-reduced-motion:reduce){
+  *,*::before,*::after{animation:none!important;transition:none!important}
+}

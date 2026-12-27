@@ -5,25 +5,23 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Terms of sale · GhostJack</title>
 <link rel="icon" href="../assets/favicon.png">
-<style>
-:root{--bg:#fbfaf6;--ink:#161616;--muted:#5b5f66;--line:#e6e4dc;--accent:#007a66}
-@media (prefers-color-scheme:dark){:root{--bg:#0f1011;--ink:#f4f4f1;--muted:#a3a6ad;--line:#2a2d32;--accent:#35c9ad}}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.65 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
-main{max-width:720px;margin:0 auto;padding:48px 24px 72px}
-h1{font-size:38px;letter-spacing:-.03em;line-height:1.1;margin:0 0 6px}
-h2{font-size:21px;margin:34px 0 6px}
-p,li{color:var(--muted)}
-a{color:var(--accent)}
-.top{display:inline-block;margin-bottom:28px;text-decoration:none;font-weight:700}
-footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-size:15px}
-</style>
+<link rel="stylesheet" href="../assets/site.css">
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6d27c03c-d605-46df-94a6-1e42cdef79b4" data-do-not-track="true"></script>
 </head>
 <body>
-<main>
-<a class="top" href="../">&larr; GhostJack</a>
+<header class="bar">
+  <div class="wrap">
+    <a class="brand" href="../"><img src="../assets/icon.png" alt="" width="22" height="22">GhostJack</a>
+    <nav aria-label="main">
+      <a class="opt" href="../#pricing">pricing</a>
+      <a class="opt" href="../#faq">questions</a>
+      <a class="go" href="../#download">download</a>
+    </nav>
+  </div>
+</header>
+<main class="doc">
 <h1>Terms of sale</h1>
-<p>Last updated: 19 December 2026</p>
+<p class="note">Last updated: 19 December 2026</p>
 
 <h2>Who we are</h2>
 <p>GhostJack is made by ShogunLabs. Contact: <a href="mailto:reachoutneerajkumar@gmail.com">reachoutneerajkumar@gmail.com</a>.</p>
@@ -43,7 +41,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-si
 </ul>
 
 <h2>What Premium needs</h2>
-<p>GhostJack needs both the Windows app and the Android app, on the same local network or joined by USB. Premium features run on your devices; Premium does not include any cloud streaming service.</p>
+<p>GhostJack needs both the Windows app and the Android app, on the same local network or joined by USB. With Premium, the phone can also connect straight to your PC over the internet (beta) if your router allows incoming connections. Premium features run on your devices; Premium does not include any cloud streaming service.</p>
 
 <h2>Refunds</h2>
 <p>All sales are final, with the exceptions in our <a href="../refunds/">refund policy</a>.</p>
@@ -54,7 +52,7 @@ footer{margin-top:48px;padding-top:20px;border-top:1px solid var(--line);font-si
 <h2>No warranty</h2>
 <p>GhostJack is provided as it is. To the extent the law allows, we are not liable for indirect losses from using it. Nothing in these terms limits rights you have under the consumer law of your country.</p>
 
-<footer>
+<footer class="note" style="margin-top:56px;padding-top:20px;border-top:1px solid var(--line)">
 <a href="../#pricing">Pricing</a> · <a href="../refunds/">Refund policy</a> · <a href="https://shogunlabs.github.io/ghostjack-privacy/">Privacy policy</a> · <a href="mailto:reachoutneerajkumar@gmail.com">Contact</a>
 </footer>
 </main>

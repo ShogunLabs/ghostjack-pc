@@ -4,274 +4,386 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>GhostJack: a wireless headphone jack for your PC</title>
-<meta name="description" content="GhostJack plays your Windows PC's sound on your Android phone over Wi-Fi or USB, encrypted. Free download for Windows.">
+<meta name="description" content="GhostJack plays your Windows PC's sound on your Android phone over Wi-Fi or USB, encrypted. Free apps for Windows and Android, with no ads.">
 <link rel="icon" href="assets/favicon.png">
 <meta property="og:title" content="GhostJack: a wireless headphone jack for your PC">
-<meta property="og:description" content="Play your PC's sound on your phone over Wi-Fi or USB, encrypted. Free for Windows.">
+<meta property="og:description" content="Play your PC's sound on your phone over Wi-Fi or USB, encrypted. Free for Windows and Android, no ads.">
 <meta property="og:image" content="https://shogunlabs.github.io/ghostjack-pc/assets/icon.png">
+<meta name="theme-color" content="#0a0b0b">
+<link rel="preload" href="assets/fonts/dm-mono-400-latin.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="assets/site.css">
+<script>document.documentElement.classList.add('js')</script>
 <style>
-:root{
-  --bg:#fbfaf6; --surface:#ffffff; --ink:#161616; --muted:#5b5f66; --line:#e6e4dc;
-  --accent:#007a66; --accent-ink:#ffffff; --tint:#e8f3ef; --btn:#161616; --btn-ink:#ffffff;
-}
-@media (prefers-color-scheme:dark){
-  :root{--bg:#0f1011; --surface:#17191c; --ink:#f4f4f1; --muted:#a3a6ad; --line:#2a2d32;
-        --accent:#35c9ad; --accent-ink:#0f1011; --tint:#13302a; --btn:#f4f4f1; --btn-ink:#0f1011}
-}
-*{box-sizing:border-box}
-html{scroll-behavior:smooth}
-body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Segoe UI",system-ui,-apple-system,Roboto,Helvetica,Arial,sans-serif;-webkit-font-smoothing:antialiased}
-a{color:inherit}
-.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
-.skip{position:absolute;left:-999px;top:8px;background:var(--btn);color:var(--btn-ink);padding:8px 12px;border-radius:8px;z-index:20}
-.skip:focus{left:8px}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px;border-radius:6px}
+/* home page only */
+.hero{padding:56px 0 72px}
+.hero .wrap{display:grid;grid-template-columns:minmax(340px,1fr) 1.9fr;gap:40px;align-items:center}
+.word{display:flex;align-items:center;gap:14px;font-size:clamp(34px,4.2vw,54px);line-height:1;letter-spacing:-.045em;margin:0 0 28px}
+.word img{width:.9em;height:.9em}
+.thesis{font-size:clamp(21px,2.1vw,27px);line-height:1.5;letter-spacing:-.02em;margin:0 0 18px}
+.pitch .sub{color:var(--dim);max-width:40ch;margin:0 0 28px}
+.dls{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:0 0 16px}
+.dls .btn{width:100%;padding:10px 12px;white-space:nowrap}
+.dls .note span{white-space:nowrap}
+.dls .note{margin:8px 0 0;line-height:1.5}
+.pitch > .note{margin:0}
 
-/* top bar */
-header.bar{position:sticky;top:0;z-index:10;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
-.bar .wrap{display:flex;align-items:center;justify-content:space-between;height:64px;gap:16px}
-.brand{display:flex;align-items:center;gap:10px;text-decoration:none;font-weight:800;font-size:19px;letter-spacing:-.02em}
-.brand img{width:30px;height:30px;border-radius:8px;display:block}
-nav{display:flex;align-items:center;gap:26px;font-size:15px;color:var(--muted)}
-nav a{text-decoration:none}
-nav a:hover{color:var(--ink)}
-.btn{display:inline-flex;align-items:center;gap:8px;background:var(--btn);color:var(--btn-ink);font-weight:700;text-decoration:none;border-radius:999px;padding:12px 22px;border:1px solid var(--btn);transition:transform .12s ease,opacity .12s ease}
-.btn:hover{opacity:.9;transform:translateY(-1px)}
-.btn.sm{padding:9px 18px;font-size:15px}
-.btn.accent{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
-.btn.ghost{background:transparent;color:var(--ink);border-color:var(--line)}
-@media (max-width:760px){nav .hide{display:none}}
+.scene{position:relative;margin:0;min-width:0}
+.stage{position:relative;aspect-ratio:16/10.5}
+.stage canvas{position:absolute;left:0;top:0;width:100%;height:100%;display:block;image-rendering:pixelated}
+.lbl{display:none;position:absolute;left:0;top:0;font-size:12px;line-height:1.4;color:var(--dim);white-space:nowrap;pointer-events:none}
+.js .lbl{display:block}
+.lbl b{display:block;color:var(--ink);font-weight:500}
+.lbl.r{text-align:right}
+.lbl.fade{opacity:0;transition:opacity calc(var(--tick)*12) steps(6)}
+.lbl.fade.on{opacity:1}
+.read{position:absolute;right:0;bottom:0;margin:0;font-size:12px;color:var(--dim);max-width:30ch;line-height:1.5;text-align:right}
+.read .big{display:block;font-size:clamp(22px,2.2vw,28px);line-height:1.2;color:var(--ink);letter-spacing:-.02em;margin:2px 0 4px}
+.replay{position:absolute;left:0;bottom:0;font:inherit;font-size:12px;color:var(--teal);background:none;border:0;padding:6px 0;cursor:pointer}
+.replay:hover{color:var(--ink)}
+.replay.wait{visibility:hidden}
 
-/* hero */
-.hero{padding:72px 0 40px}
-h1{font-size:clamp(40px,7.2vw,84px);line-height:1.02;letter-spacing:-.04em;font-weight:800;margin:0;max-width:15ch}
-h1 em{font-style:normal;color:var(--accent)}
-.lead{font-size:clamp(18px,2.2vw,23px);color:var(--muted);max-width:44ch;margin:22px 0 32px;line-height:1.5}
-.cta{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
-.meta{margin-top:16px;color:var(--muted);font-size:14.5px}
-.shot{margin:56px 0 0;border:1px solid var(--line);border-radius:16px;overflow:hidden;background:var(--surface);box-shadow:0 24px 60px -30px rgba(0,0,0,.35)}
+/* rolling digits */
+.roll{display:inline-flex;white-space:pre}
+.roll .col{display:inline-block;height:1.2em;line-height:1.2em;overflow:hidden;vertical-align:bottom}
+.roll .col span{display:block}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* pairing: three steps beside the real Windows app */
+.steps{display:grid;grid-template-columns:minmax(220px,.9fr) 2fr;gap:28px;align-items:start}
+.steps ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.steps li button{display:grid;grid-template-columns:28px 1fr;gap:4px 10px;width:100%;text-align:left;font:inherit;color:var(--dim);background:none;border:0;border-bottom:1px solid var(--line);padding:14px 0;cursor:pointer}
+.steps li button b{color:var(--mute);font-weight:500}
+.steps li button span:first-of-type{color:var(--ink);font-weight:500}
+.steps li button span{grid-column:2}
+.steps li button[aria-selected=true] b{color:var(--on-teal);background:var(--teal);text-align:center;align-self:start}
+.steps li button:hover span:first-of-type{color:var(--teal)}
+.shot{position:relative;margin:0}
 .shot img{display:block;width:100%;height:auto}
-.cap{color:var(--muted);font-size:14px;margin:12px 4px 0}
+.spot{position:absolute;border:2px solid var(--teal);box-shadow:0 0 0 100vmax rgba(10,11,11,.55);pointer-events:none;
+  transition:left calc(var(--tick)*10) steps(10),top calc(var(--tick)*10) steps(10),width calc(var(--tick)*10) steps(10),height calc(var(--tick)*10) steps(10)}
+.shot-wrap{position:relative;overflow:hidden;border:1px solid var(--line2)}
+.shot figcaption{font-size:12px;color:var(--mute);margin-top:8px}
+@media (max-width:980px){.steps{grid-template-columns:1fr}}
 
-/* sections */
-section{padding:84px 0;border-top:1px solid var(--line)}
-.kicker{font-size:15px;font-weight:700;color:var(--accent);margin:0 0 10px}
-h2{font-size:clamp(30px,4.6vw,52px);line-height:1.08;letter-spacing:-.03em;font-weight:800;margin:0 0 14px;max-width:20ch}
-.sub{color:var(--muted);font-size:19px;max-width:52ch;margin:0 0 40px}
-.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}
-@media (max-width:860px){.grid3{grid-template-columns:1fr}}
-.card{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px}
-.num{font-size:44px;font-weight:800;letter-spacing:-.04em;color:var(--accent);line-height:1}
-.card h3{margin:14px 0 6px;font-size:20px;letter-spacing:-.01em}
-.card p{margin:0;color:var(--muted);font-size:16px}
+/* delay modes: measured ranges as hatched bars on one axis */
+.meter{display:grid;grid-template-columns:minmax(118px,auto) 1fr;gap:0 18px;align-items:center;font-size:13px}
+.meter .k{color:var(--mute);padding:9px 0;white-space:nowrap}
+.meter .k.on{color:var(--ink)}
+.track{position:relative;height:16px;border-left:1px solid var(--line2)}
+.track::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1px dashed var(--line)}
+.track i{position:absolute;top:0;bottom:0;left:calc(var(--a)/160*100%);width:calc((var(--b) - var(--a))/160*100%);
+  background:repeating-linear-gradient(-45deg,var(--line2) 0 2px,transparent 2px 5px);border:1px solid var(--line2)}
+.track i.rt{background:var(--teal);border-color:var(--teal)}
+.track i.on{background-image:repeating-linear-gradient(-45deg,var(--teal) 0 2px,transparent 2px 5px);border-color:var(--teal);animation:wipe calc(var(--tick)*12) steps(12)}
+@keyframes wipe{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+.axis{grid-column:2;display:flex;justify-content:space-between;color:var(--mute);font-size:11px;border-top:1px solid var(--line2);padding-top:6px;margin-top:4px}
+.mread{margin:0 0 22px}
+.mread .big{display:block;font-size:clamp(28px,3.4vw,44px);letter-spacing:-.03em;line-height:1.1;margin-bottom:6px}
+.mread .what{display:block;color:var(--dim)}
+.drop{display:block;color:var(--ink);font-size:13px;min-height:1.65em}
+.drop.off{visibility:hidden}
 
-.facts{display:grid;grid-template-columns:repeat(3,1fr);gap:0;border:1px solid var(--line);border-radius:16px;background:var(--surface);overflow:hidden}
-.facts div{padding:26px;border-right:1px solid var(--line)}
-.facts div:last-child{border-right:0}
-.facts b{display:block;font-size:22px;letter-spacing:-.02em;margin-bottom:4px}
-.facts span{color:var(--muted);font-size:15.5px}
-@media (max-width:860px){.facts{grid-template-columns:1fr}.facts div{border-right:0;border-bottom:1px solid var(--line)}.facts div:last-child{border-bottom:0}}
+/* routes */
+.route-stage{aspect-ratio:16/7.2}
+.route-text{min-height:3.4em;color:var(--dim);margin:16px 0 0;max-width:64ch}
 
-.rows{border-top:1px solid var(--line)}
-.row{display:grid;grid-template-columns:minmax(180px,1fr) 2fr;gap:24px;padding:22px 0;border-bottom:1px solid var(--line)}
-.row b{font-size:19px;letter-spacing:-.01em}
-.row span{color:var(--muted)}
-@media (max-width:760px){.row{grid-template-columns:1fr;gap:4px}}
+/* pricing */
+.plans{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.plan{padding:26px 28px}
+.plan + .plan{border-left:1px solid var(--line)}
+.plan h3{font-size:15px;margin:0 0 6px;display:flex;justify-content:space-between;gap:12px}
+.price{font-size:clamp(30px,3.2vw,40px);letter-spacing:-.03em;line-height:1.1;margin:6px 0 4px}
+.price small{font-size:13px;color:var(--dim);letter-spacing:0;margin-left:6px}
+.plan ul{list-style:none;margin:18px 0 0;padding:0;color:var(--dim)}
+.plan li{padding:7px 0 7px 20px;border-top:1px solid var(--line);position:relative}
+.plan li::before{content:"";position:absolute;left:2px;top:15px;width:8px;height:8px;background:repeating-linear-gradient(-45deg,var(--teal) 0 1px,transparent 1px 3px);border:1px solid var(--teal)}
+@media (max-width:760px){.plans{grid-template-columns:1fr}.plan + .plan{border-left:0;border-top:1px solid var(--line)}}
 
-.dl{display:grid;grid-template-columns:1.2fr 1fr;gap:28px;align-items:start}
-@media (max-width:860px){.dl{grid-template-columns:1fr}}
-.plans{display:grid;grid-template-columns:1fr 1fr;gap:20px}
-@media (max-width:860px){.plans{grid-template-columns:1fr}}
-.plan h3{margin:0 0 4px;font-size:24px;letter-spacing:-.02em}
-.price{font-size:40px;font-weight:800;letter-spacing:-.03em;margin:10px 0 2px}
-.plan ul{margin:16px 0 0;padding-left:20px;color:var(--muted)}
-.plan li{margin:6px 0}
-.big{background:var(--tint);border:1px solid var(--line);border-radius:20px;padding:34px}
-.big h3{margin:0 0 6px;font-size:28px;letter-spacing:-.02em}
-.big p{margin:0 0 22px;color:var(--muted)}
-code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--bg);border:1px solid var(--line);border-radius:8px;padding:3px 7px;word-break:break-all}
-details{border-bottom:1px solid var(--line);padding:18px 0}
-details:first-of-type{border-top:1px solid var(--line)}
-summary{cursor:pointer;font-weight:700;font-size:18px;list-style:none;display:flex;justify-content:space-between;gap:16px}
-summary::-webkit-details-marker{display:none}
-summary::after{content:"+";font-weight:400;font-size:24px;line-height:1;color:var(--muted)}
-details[open] summary::after{content:"\2212"}
-details p{margin:12px 0 0;color:var(--muted);max-width:68ch}
+/* download */
+.get{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line)}
+.get > div{padding:26px 28px;display:flex;flex-direction:column;gap:14px}
+.get > div + div{border-left:1px solid var(--line)}
+.get h3{font-size:15px}
+.get .btn{align-self:stretch}
+.sum{display:grid;grid-template-columns:1fr auto;gap:4px 12px;align-items:start;font-size:12px;color:var(--mute);border-top:1px solid var(--line);padding-top:12px}
+.sum .hash{grid-column:1;color:var(--dim);font-size:12px;line-height:1.5}
+.sum button{grid-row:1/3;grid-column:2;font:inherit;color:var(--teal);background:none;border:1px solid var(--line2);padding:4px 10px;cursor:pointer}
+.sum button:hover{border-color:var(--teal)}
+.sum button.ok{color:var(--on-teal);background:var(--teal);border-color:var(--teal)}
+.get details p{font-size:13.5px}
+.get summary{font-size:13.5px;padding:12px 0}
+@media (max-width:760px){.get{grid-template-columns:1fr}.get > div + div{border-left:0;border-top:1px solid var(--line)}}
 
-footer{border-top:1px solid var(--line);padding:44px 0 60px;color:var(--muted);font-size:15px}
-footer .wrap{display:flex;justify-content:space-between;gap:28px;flex-wrap:wrap}
-footer a{color:var(--ink);text-underline-offset:3px}
-@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn{transition:none}}
+@media (max-width:980px){
+  .hero{padding:28px 0 48px}
+  .hero .wrap{grid-template-columns:1fr;gap:20px}
+  .stage{aspect-ratio:1/1.22}
+  .route-stage{aspect-ratio:1/1.28}
+  .route-text{min-height:6.6em}
+  .read{position:static;text-align:left;margin-top:10px;max-width:none}
+  .scene[data-kind=hero]{margin-top:12px}
+  .js .lbl[data-for=air]{display:none}
+  .replay{position:static}
+}
+@media (max-width:420px){
+  .word{margin-bottom:18px}
+  .pitch .sub{margin-bottom:20px}
+  .dls{gap:10px}
+  .dls .btn{padding:10px 8px;font-size:14px}
+  .dls .note{font-size:11.5px}
+}
 </style>
 <script defer src="https://cloud.umami.is/script.js" data-website-id="6d27c03c-d605-46df-94a6-1e42cdef79b4" data-do-not-track="true"></script>
 </head>
 <body>
-<a class="skip" href="#main">Skip to content</a>
+<a class="skip" href="#main">skip to content</a>
 
 <header class="bar">
   <div class="wrap">
-    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="30" height="30">GhostJack</a>
-    <nav aria-label="Main">
-      <a class="hide" href="#how">How it works</a>
-      <a class="hide" href="#features">Features</a>
-      <a class="hide" href="#pricing">Pricing</a>
-      <a class="hide" href="#faq">FAQ</a>
-      <a class="btn sm" href="#download">Download</a>
+    <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="22" height="22">GhostJack</a>
+    <nav aria-label="main">
+      <a class="opt" href="#how">how it works</a>
+      <a class="opt" href="#modes">delay</a>
+      <a class="opt" href="#pricing">pricing</a>
+      <a class="opt" href="#faq">questions</a>
+      <a class="go" href="#download">download</a>
     </nav>
   </div>
 </header>
 
 <main id="main">
-  <div class="wrap hero" id="top">
-    <h1>A wireless headphone jack for <em>your PC.</em></h1>
-    <p class="lead">GhostJack plays your computer's sound on your phone over Wi-Fi or USB. Plug your headphones into the phone and walk away from the desk.</p>
-    <div class="cta">
-      <a class="btn accent" href="https://github.com/ShogunLabs/ghostjack-pc/releases/download/v1.0.1/GhostJack-1.0.1-x64.msi">Download for Windows</a>
-      <a class="btn ghost" href="#how">See how it works</a>
-    </div>
-    <p class="meta">Free &middot; Windows 10 and 11 &middot; 4.6 MB &middot; Android app required on your phone</p>
-    <figure class="shot" style="margin-left:0;margin-right:0">
-      <img src="assets/desktop.png" alt="The GhostJack window on Windows, streaming to a phone">
-    </figure>
-    <p class="cap">The Windows app, streaming to a phone.</p>
-  </div>
-
-  <section>
+  <section class="hero" id="top">
     <div class="wrap">
-      <div class="facts">
-        <div><b>Wi-Fi or USB</b><span>Same network, or a cable for the lowest delay.</span></div>
-        <div><b>Encrypted</b><span>Audio is locked between your two devices.</span></div>
-        <div><b>No account</b><span>Nothing to sign up for. The Windows app has no ads.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="how">
-    <div class="wrap">
-      <p class="kicker">How it works</p>
-      <h2>Set up once. Then it just works.</h2>
-      <p class="sub">Pair your phone a single time. After that it finds your PC and reconnects by itself.</p>
-      <div class="grid3">
-        <div class="card"><div class="num">1</div><h3>Install and start</h3><p>Install GhostJack on your PC, open it and click Start Streaming.</p></div>
-        <div class="card"><div class="num">2</div><h3>Pair your phone</h3><p>Click Pair a phone, then open the link or QR code on your phone, once.</p></div>
-        <div class="card"><div class="num">3</div><h3>Press play</h3><p>Play anything on your PC. The sound comes out of your phone.</p></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="features">
-    <div class="wrap">
-      <p class="kicker">Features</p>
-      <h2>Built for listening, not for fiddling.</h2>
-      <p class="sub">The things that matter, and nothing you have to configure to get started.</p>
-      <div class="rows">
-        <div class="row"><b>Four delay modes</b><span>Ultra, Low, Balanced and HQ. Pick a shorter delay or a steadier stream for your network.</span></div>
-        <div class="row"><b>Reconnects by itself</b><span>Wi-Fi drops, or your PC changes address, and the phone finds it again. It keeps playing with the screen off.</span></div>
-        <div class="row"><b>Phone only, or both</b><span>Mute the PC while the phone plays, or let both play. When the phone leaves, the PC unmutes.</span></div>
-        <div class="row"><b>A remote in your pocket</b><span>Play, pause and skip your PC's media, set its volume, and choose which apps are streamed.</span></div>
-        <div class="row"><b>Private by design</b><span>Your audio is never recorded or uploaded. There are no accounts and no tracking on the PC.</span></div>
-      </div>
-    </div>
-  </section>
-
-  <section id="pricing">
-    <div class="wrap">
-      <p class="kicker">Pricing</p>
-      <h2>Free to use. One payment for Premium.</h2>
-      <p class="sub">The Windows app is free. The Android app is free with ads. Premium is a one-time purchase in the Android app, with no subscription.</p>
-      <div class="plans">
-        <div class="card plan">
-          <h3>Free</h3>
-          <div class="price">US$0</div>
-          <ul>
-            <li>Stream your PC's sound to one phone over Wi-Fi or USB</li>
-            <li>All four delay modes</li>
-            <li>Phone-only or phone-and-PC sound</li>
-            <li>Remote control of your PC's media</li>
-            <li>Ads in the Android app</li>
-          </ul>
+      <div class="pitch" id="thesis">
+        <h1 class="word"><img src="assets/icon.png" alt="" width="54" height="54">GhostJack</h1>
+        <p class="thesis">keep the <mark class="sweep" data-t="wire.">wire.</mark><br>lose the <mark class="sweep" data-t="distance.">distance.</mark></p>
+        <p class="sub">your Windows PC's sound plays on your Android phone, over Wi-Fi or USB. encrypted, with no account and no server in between.</p>
+        <div class="dls">
+          <div>
+            <a class="btn" id="get-win" href="https://github.com/ShogunLabs/ghostjack-pc/releases/download/v1.0.1/GhostJack-1.0.1-x64.msi"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M6 0h2v8.6l3.3-3.3 1.4 1.4L7 12.4 1.3 6.7l1.4-1.4L6 8.6zM1 12.6h12V14H1z" fill="currentColor"/></svg>Windows app</a>
+            <p class="note"><span>.msi · 5.1 MB · free</span><br><span>Windows 10/11, 64-bit</span></p>
+          </div>
+          <div>
+            <a class="btn" id="get-android" href="https://github.com/ShogunLabs/ghostjack-pc/releases/download/v1.0.1/GhostJack-1.0.1.apk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M6 0h2v8.6l3.3-3.3 1.4 1.4L7 12.4 1.3 6.7l1.4-1.4L6 8.6zM1 12.6h12V14H1z" fill="currentColor"/></svg>Android app</a>
+            <p class="note"><span>.apk · 39.5 MB · free</span><br><span>Android 7+ · no ads</span></p>
+          </div>
         </div>
-        <div class="card plan">
-          <h3>Premium</h3>
-          <div class="price">US$3.99</div>
-          <p style="margin:0">One-time payment. Shown in your currency at checkout; taxes are calculated at checkout.</p>
-          <ul>
-            <li>No ads</li>
-            <li>Mixer: choose which apps are streamed, with per-app volume and mute</li>
-            <li>Equalizer, loudness normalization and master gain</li>
-            <li>Custom buffer and codec choice</li>
-            <li>Choose which media app the buttons control</li>
-            <li>Several phones at once: while one Premium phone is connected, Free phones can join the same PC</li>
-          </ul>
+        <p class="note">you need both. version 1.0.1 · <a href="https://github.com/ShogunLabs/ghostjack-pc/releases/tag/v1.0.1">release notes and checksums</a></p>
+      </div>
+
+      <figure class="scene" id="patch" data-kind="hero">
+        <div class="stage">
+          <canvas role="img" aria-label="A drawing of a Windows PC and an Android phone joined by a headphone cable. The cable unplugs and dissolves into teal packets of sound that keep flowing from the PC to the phone as the phone moves away."></canvas>
+          <span class="lbl" data-for="pc"><b>windows pc</b>sends the sound</span>
+          <span class="lbl" data-for="phone"><b>android phone</b>plays it</span>
+          <span class="lbl fade" data-for="air"><b>encrypted</b>no server in between</span>
+        </div>
+        <figcaption class="read">network round trip
+          <span class="big"><span class="roll" data-roll>3–7</span> ms</span>
+          measured on one home Wi-Fi network, vivo I2011, Dec 2026
+        </figcaption>
+        <button class="replay" type="button" hidden>plug it back in</button>
+      </figure>
+    </div>
+  </section>
+
+  <section class="sec" id="how">
+    <div class="wrap">
+      <div class="rail">
+        <h2>pair once</h2>
+        <p>set up once. after that the phone finds your PC and reconnects by itself.</p>
+      </div>
+      <div>
+        <p class="lead"><svg viewBox="0 0 8 8" aria-hidden="true"><path d="M0 0l8 4-8 4z"/></svg>three steps. pick one to see where it happens.</p>
+        <div class="steps">
+          <ol role="tablist" aria-label="setup steps">
+            <li role="presentation"><button role="tab" aria-selected="true" aria-controls="shot" data-spot="34.6,32.4,17,6.6"><b>1</b><span>install and start</span><span>install GhostJack on your PC, open it and click Start Streaming.</span></button></li>
+            <li role="presentation"><button role="tab" aria-selected="false" aria-controls="shot" data-spot="1.1,25.3,18.1,5.4" tabindex="-1"><b>2</b><span>pair your phone</span><span>on the Devices page, click Pair a phone, then open the link or QR code on your phone, once.</span></button></li>
+            <li role="presentation"><button role="tab" aria-selected="false" aria-controls="shot" data-spot="23,39.6,74.6,14.8" tabindex="-1"><b>3</b><span>press play</span><span>play anything on your PC. the sound comes out of your phone.</span></button></li>
+          </ol>
+          <figure class="shot" id="shot" role="tabpanel">
+            <div class="shot-wrap"><img src="assets/desktop.png" width="1350" height="937" alt="The GhostJack Windows app streaming to one phone, a vivo I2011, with the PC's audio level graph and the list of connected devices." loading="lazy"><span class="spot" style="left:34.6%;top:32.4%;width:17%;height:6.6%"></span></div>
+            <figcaption>the Windows app, streaming to a phone, from an earlier build. the button reads Start Streaming until you click it.</figcaption>
+          </figure>
         </div>
       </div>
-      <div class="rows" style="margin-top:36px">
-        <div class="row"><b>How you get it</b><span>Buy in the GhostJack Android app. Payment is handled by Dodo Payments, our reseller and merchant of record, by UPI or card. You receive a licence key by email, and the app unlocks Premium right away.</span></div>
-        <div class="row"><b>One phone at a time</b><span>A licence is active on one phone at a time. Enter your key on a new phone and Premium moves there; the old phone goes back to Free.</span></div>
-        <div class="row"><b>Refunds</b><span>All sales are final, with the exceptions in the <a href="refunds/">refund policy</a>.</span></div>
+    </div>
+  </section>
+
+  <section class="sec" id="modes">
+    <div class="wrap">
+      <div class="rail">
+        <h2>four delay modes</h2>
+        <p>ultra, low, balanced and hq. pick a shorter delay or a steadier stream for your network.</p>
+        <p class="note">measured on one home Wi-Fi network, vivo I2011, Dec 2026. your network will differ.</p>
+      </div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="delay mode">
+          <button role="tab" aria-selected="true" aria-controls="meter" data-mode="ultra">ultra</button>
+          <button role="tab" aria-selected="false" aria-controls="meter" data-mode="low" tabindex="-1">low</button>
+          <button role="tab" aria-selected="false" aria-controls="meter" data-mode="balanced" tabindex="-1">balanced</button>
+          <button role="tab" aria-selected="false" aria-controls="meter" data-mode="hq" tabindex="-1">hq</button>
+        </div>
+        <div id="meter" role="tabpanel" aria-label="measured buffer by mode">
+          <p class="mread" aria-live="polite"><span class="big"><span class="roll" data-roll id="mval">56–84</span> ms</span><span class="what">buffer in <b id="mname">ultra</b></span><span class="drop off" id="mdrop">with occasional dropouts on 2.4 GHz Wi-Fi</span></p>
+          <div class="meter">
+            <span class="k on">network round trip</span><div class="track"><i class="rt" style="--a:3;--b:7"></i></div>
+            <span class="k on" data-row="ultra">ultra buffer</span><div class="track"><i class="on" data-bar="ultra" style="--a:56;--b:84"></i></div>
+            <span class="k" data-row="low">low buffer</span><div class="track"><i data-bar="low" style="--a:64;--b:148"></i></div>
+            <span class="k" data-row="balanced">balanced buffer</span><div class="track"><i data-bar="balanced" style="--a:56;--b:100"></i></div>
+            <span class="k" data-row="hq">hq buffer</span><div class="track"><i data-bar="hq" style="--a:80;--b:120"></i></div>
+            <div class="axis" aria-hidden="true"><span>0</span><span>40</span><span>80</span><span>120</span><span>160 ms</span></div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
 
-  <section id="download">
+  <section class="sec" id="features">
     <div class="wrap">
-      <p class="kicker">Download</p>
-      <h2>Get GhostJack for Windows.</h2>
-      <p class="sub">Version 1.0.1. Free.</p>
-      <div class="dl">
-        <div class="big">
-          <h3>GhostJack 1.0.1</h3>
-          <p>Windows 10 or 11, 64-bit. MSI installer, 4.6 MB.</p>
-          <a class="btn accent" href="https://github.com/ShogunLabs/ghostjack-pc/releases/download/v1.0.1/GhostJack-1.0.1-x64.msi">Download the installer</a>
-          <p class="meta" style="margin-top:16px"><a href="https://github.com/ShogunLabs/ghostjack-pc/releases/tag/v1.0.1">Release notes and checksum</a></p>
+      <div class="rail">
+        <h2>three ways in</h2>
+        <p>Wi-Fi or USB at home. with Premium, over the internet too, still straight to your PC.</p>
+      </div>
+      <div>
+        <div class="tabs" role="tablist" aria-label="connection">
+          <button role="tab" aria-selected="true" aria-controls="routes" data-route="wifi">wi-fi</button>
+          <button role="tab" aria-selected="false" aria-controls="routes" data-route="usb" tabindex="-1">usb</button>
+          <button role="tab" aria-selected="false" aria-controls="routes" data-route="net" tabindex="-1">internet · premium · beta</button>
+        </div>
+        <div id="routes" role="tabpanel" aria-label="how the sound travels">
+          <figure class="scene" data-kind="route">
+            <div class="stage route-stage">
+              <canvas role="img" aria-label="A drawing of the route the sound takes from the PC to the phone for the chosen connection."></canvas>
+              <span class="lbl" data-for="pc"><b>windows pc</b></span>
+              <span class="lbl fade" data-for="router"><b>home router</b><span data-ports hidden>allows TCP 39991<br>and UDP 39992</span></span>
+              <span class="lbl" data-for="phone"><b>android phone</b><span data-where>same Wi-Fi</span></span>
+            </div>
+          </figure>
+          <p class="route-text" data-text="wifi">same Wi-Fi network: the phone finds the PC on its own. encrypted between your two devices.</p>
+          <p class="route-text" data-text="usb" hidden>a USB cable, for the lowest delay.</p>
+          <p class="route-text" data-text="net" hidden><mark>premium</mark> <mark>beta</mark> away from home, the phone connects straight to your PC over the internet, with no server in between. your home router must allow incoming TCP 39991 and UDP 39992.</p>
+        </div>
+        <div class="rows" style="margin-top:40px">
+          <div class="row"><span>reconnects by itself</span><p>Wi-Fi drops, or your PC changes address, and the phone finds it again. it keeps playing with the screen off.</p></div>
+          <div class="row"><span>phone only, or both</span><p>mute the PC while the phone plays. letting the PC and phone play together is <mark>premium</mark>. when the phone leaves, the PC unmutes.</p></div>
+          <div class="row"><span>a remote in your pocket</span><p>play, pause and skip your PC's media and set its volume from the phone.</p></div>
+          <div class="row"><span>encrypted</span><p>your audio is locked between your two devices.</p></div>
+          <div class="row"><span>no account</span><p>nothing to sign up for. no ads in either app.</p></div>
+          <div class="row"><span>private by design</span><p>your audio is never recorded or uploaded. there are no accounts and no tracking on the PC.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="pricing">
+    <div class="wrap">
+      <div class="rail">
+        <h2>free to use. one payment for premium.</h2>
+        <p>both apps are free, with no ads. Premium is a one-time purchase in the Android app, with no subscription.</p>
+      </div>
+      <div>
+        <div class="plans">
+          <div class="plan">
+            <h3>free</h3>
+            <div class="price">₹0<small>in India</small></div>
+            <div class="price">US$0<small>elsewhere</small></div>
+            <p class="note">the whole streaming product.</p>
+            <ul>
+              <li>stream your PC's sound to one phone over Wi-Fi or USB</li>
+              <li>all four delay modes</li>
+              <li>phone only: the PC mutes while the phone plays</li>
+              <li>remote control of your PC's media and volume</li>
+              <li>no ads</li>
+            </ul>
+          </div>
+          <div class="plan">
+            <h3>premium</h3>
+            <div class="price">₹199<small>in India</small></div>
+            <div class="price">US$3.99<small>elsewhere</small></div>
+            <p class="note">one-time payment. shown in your currency at checkout; taxes are calculated at checkout.</p>
+            <ul>
+              <li>several phones at once: while one Premium phone is connected, Free phones can join the same PC</li>
+              <li>PC and phone playing together</li>
+              <li>listening over the internet, straight to your PC (beta; your router must allow it)</li>
+              <li>mixer: choose which apps are streamed, with per-app volume and mute</li>
+              <li>equalizer, loudness normalization and master gain</li>
+              <li>custom buffer and codec choice</li>
+              <li>choose which media app the buttons control</li>
+            </ul>
+          </div>
+        </div>
+        <div class="rows" style="margin-top:36px">
+          <div class="row"><span>how you get it</span><p>buy in the GhostJack Android app. payment is handled by Dodo Payments, our reseller and merchant of record, by UPI or card. you receive a licence key by email, and the app unlocks Premium right away.</p></div>
+          <div class="row"><span>one phone at a time</span><p>a licence is active on one phone at a time. enter your key on a new phone and Premium moves there; the old phone goes back to Free.</p></div>
+          <div class="row"><span>refunds</span><p>all sales are final, with the exceptions in the <a href="refunds/">refund policy</a>.</p></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="sec" id="download">
+    <div class="wrap">
+      <div class="rail">
+        <h2>get both apps.</h2>
+        <p>version 1.0.1. free. the PC sends, the phone plays.</p>
+        <p><a href="https://github.com/ShogunLabs/ghostjack-pc/releases/tag/v1.0.1">release page and checksums</a></p>
+      </div>
+      <div class="get">
+        <div>
+          <h3>windows app</h3>
+          <p class="note" style="margin:0">Windows 10 or 11, 64-bit. MSI installer, 5.1 MB.</p>
+          <a class="btn" href="https://github.com/ShogunLabs/ghostjack-pc/releases/download/v1.0.1/GhostJack-1.0.1-x64.msi"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M6 0h2v8.6l3.3-3.3 1.4 1.4L7 12.4 1.3 6.7l1.4-1.4L6 8.6zM1 12.6h12V14H1z" fill="currentColor"/></svg>GhostJack-1.0.1-x64.msi</a>
+          <div class="sum"><span>sha-256</span><code class="hash">2091d3c3da0b0ad6274a78b7a392b12d9a9cb0ceac34c204dfbecdbff9b5d41b</code><button type="button" data-copy>copy</button></div>
+          <div>
+            <details open><summary>Windows shows a warning<i></i></summary><p>the installer is not signed with a paid certificate yet, so Windows SmartScreen may say "Windows protected your PC". if you got the file from this page, choose <b>More info</b>, then <b>Run anyway</b>.</p></details>
+            <details><summary>check the file is genuine<i></i></summary><p>run <code>certutil -hashfile GhostJack-1.0.1-x64.msi SHA256</code> and compare the result with the value above or on the <a href="https://github.com/ShogunLabs/ghostjack-pc/releases/tag/v1.0.1">release page</a>.</p></details>
+          </div>
         </div>
         <div>
-          <details open>
-            <summary>Windows shows a warning</summary>
-            <p>The installer is not signed with a paid certificate yet, so Windows SmartScreen may say "Windows protected your PC". If you got the file from this page, choose <b>More info</b>, then <b>Run anyway</b>.</p>
-          </details>
-          <details>
-            <summary>Check the file is genuine</summary>
-            <p>Run <code>certutil -hashfile GhostJack-1.0.1-x64.msi SHA256</code> and compare the result with the value on the <a href="https://github.com/ShogunLabs/ghostjack-pc/releases/tag/v1.0.1">release page</a>.</p>
-          </details>
+          <h3>android app</h3>
+          <p class="note" style="margin:0">Android 7 or later. APK, 39.5 MB. free, no ads.</p>
+          <a class="btn" href="https://github.com/ShogunLabs/ghostjack-pc/releases/download/v1.0.1/GhostJack-1.0.1.apk"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M6 0h2v8.6l3.3-3.3 1.4 1.4L7 12.4 1.3 6.7l1.4-1.4L6 8.6zM1 12.6h12V14H1z" fill="currentColor"/></svg>GhostJack-1.0.1.apk</a>
+          <div class="sum"><span>sha-256</span><code class="hash">68ef27e4755b58d141adcddc1b4b6131827c45cdbe8a526b2ba19934c933bda8</code><button type="button" data-copy>copy</button></div>
         </div>
       </div>
     </div>
   </section>
 
-  <section id="faq">
+  <section class="sec" id="faq">
     <div class="wrap">
-      <p class="kicker">Questions</p>
-      <h2>Good to know.</h2>
-      <p class="sub">&nbsp;</p>
+      <div class="rail">
+        <h2>good to know.</h2>
+      </div>
       <div>
-        <details><summary>Do I need the Android app too?</summary><p>Yes. GhostJack has two parts: this Windows app, which sends the sound, and the Android app, which plays it. The Android app is on its way to the stores, and this page will link it when it is live.</p></details>
-        <details><summary>Does it work over the internet?</summary><p>Not yet. Your phone and PC need to be on the same Wi-Fi network, or joined by a USB cable. Streaming from anywhere is planned for later.</p></details>
-        <details><summary>Is it free? Are there ads?</summary><p>The Windows app is free with no ads. The Android app is free and shows ads. Premium removes the ads and unlocks extra features for a one-time US$3.99. See <a href="#pricing">Pricing</a>.</p></details>
-        <details><summary>What happens to my audio?</summary><p>It goes from your PC to your phone, encrypted, and is played and discarded. It is never recorded, uploaded or sent to us. Read the <a href="https://shogunlabs.github.io/ghostjack-privacy/">privacy policy</a>.</p></details>
-        <details><summary>Does it work on Mac, Linux or iPhone?</summary><p>No. Today it is Windows to Android only.</p></details>
-        <details><summary>Who makes it?</summary><p>ShogunLabs. GhostJack is built on <a href="https://github.com/MengBad/lan-audio">lan-audio</a> by MengBad, released under the MIT licence.</p></details>
+        <details><summary>do I need the Android app too?<i></i></summary><p>yes. GhostJack has two parts: the Windows app, which sends the sound, and the Android app, which plays it. both are free downloads on this page.</p></details>
+        <details><summary>does it work over the internet?<i></i></summary><p>with Premium, in beta. the phone connects straight to your PC over the internet, with no server in between. your home router must allow incoming TCP 39991 and UDP 39992. without it, your phone and PC need the same Wi-Fi network, or a USB cable.</p></details>
+        <details><summary>is it free? are there ads?<i></i></summary><p>both apps are free and show no ads. Premium unlocks extra features for a one-time ₹199 in India or US$3.99 elsewhere. see <a href="#pricing">pricing</a>.</p></details>
+        <details><summary>what happens to my audio?<i></i></summary><p>it goes from your PC to your phone, encrypted, and is played and discarded. it is never recorded, uploaded or sent to us. read the <a href="https://shogunlabs.github.io/ghostjack-privacy/">privacy policy</a>.</p></details>
+        <details><summary>does it work on Mac, Linux or iPhone?<i></i></summary><p>no. today it is Windows to Android only.</p></details>
+        <details><summary>who makes it?<i></i></summary><p>ShogunLabs. GhostJack is built on <a href="https://github.com/MengBad/lan-audio">lan-audio</a> by MengBad, released under the MIT licence.</p></details>
       </div>
     </div>
   </section>
 </main>
 
-<footer>
+<footer class="foot">
   <div class="wrap">
     <div>
-      <a class="brand" href="#top" style="margin-bottom:10px"><img src="assets/icon.png" alt="" width="30" height="30">GhostJack</a>
-      <div>Keep the wire. Lose the distance.</div>
+      <a class="brand" href="#top"><img src="assets/icon.png" alt="" width="22" height="22">GhostJack</a>
+      <p class="line">keep the wire. lose the distance.</p>
     </div>
-    <div>
-      <div><a href="#pricing">Pricing</a></div>
-      <div><a href="terms/">Terms of sale</a></div>
-      <div><a href="refunds/">Refund policy</a></div>
-      <div><a href="https://shogunlabs.github.io/ghostjack-privacy/">Privacy policy</a></div>
-      <div><a href="https://github.com/ShogunLabs/ghostjack-pc/releases">All releases</a></div>
-      <div><a href="mailto:reachoutneerajkumar@gmail.com">reachoutneerajkumar@gmail.com</a></div>
-    </div>
-    <div>&copy; ShogunLabs. Based on <a href="https://github.com/MengBad/lan-audio">lan-audio</a> by MengBad (<a href="https://github.com/MengBad/lan-audio/blob/main/LICENSE">MIT licence</a>).</div>
+    <ul>
+      <li><a href="#pricing">pricing</a></li>
+      <li><a href="terms/">terms of sale</a></li>
+      <li><a href="refunds/">refund policy</a></li>
+      <li><a href="https://shogunlabs.github.io/ghostjack-privacy/">privacy policy</a></li>
+      <li><a href="https://github.com/ShogunLabs/ghostjack-pc/releases">all releases</a></li>
+      <li><a href="mailto:reachoutneerajkumar@gmail.com">reachoutneerajkumar@gmail.com</a></li>
+    </ul>
+    <p>© ShogunLabs. based on <a href="https://github.com/MengBad/lan-audio">lan-audio</a> by MengBad (<a href="https://github.com/MengBad/lan-audio/blob/main/LICENSE">MIT licence</a>).</p>
   </div>
 </footer>
+<script src="assets/home.js" defer></script>
 </body>
 </html>
