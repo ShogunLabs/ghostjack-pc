@@ -12,7 +12,7 @@ Mode: Persuade.
 Audience and job: Windows + Android owners deciding in about a minute whether to install both apps.
 Primary actions: two equal downloads, side by side: Windows app (GhostJack-1.0.1-x64.msi) and Android app (GhostJack-1.0.1.apk), both on https://github.com/ShogunLabs/ghostjack-pc/releases/tag/v1.0.1.
 Proof: real measurements only (round trip 3 to 7 ms; buffer by mode: Ultra 56 to 84 ms, Balanced 56 to 100 ms, HQ 80 to 120 ms; Low 64 to 148 ms with occasional dropouts on 2.4 GHz), labelled "measured on one home Wi-Fi network, vivo I2011, Dec 2026". Real app screenshots in assets/. No testimonials, counts or ratings.
-Constraints: Android app is free with no ads (owner, 2026-12-27). Premium one-time ₹199 India / US$3.99 elsewhere via Dodo Payments. Internet listening is Premium and beta, needs the router. Unsigned MSI: SmartScreen steps and SHA-256 check stay. Credit "Based on lan-audio by MengBad (MIT)" with repo and licence links stays in the footer. Static HTML/CSS/JS on GitHub Pages, no build step.
+Constraints: Android app is free with no ads (owner, 2026-12-27). Premium one-time ₹199 India / US$3.99 elsewhere via Dodo Payments. Listening away from home is Premium, through the relay, without router setup. Unsigned MSI: SmartScreen steps and SHA-256 check stay. Credit "Based on lan-audio by MengBad (MIT)" with repo and licence links stays in the footer. Static HTML/CSS/JS on GitHub Pages, no build step.
 
 ## Direction contract
 

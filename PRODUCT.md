@@ -18,20 +18,20 @@ The site gets a visitor to install the two halves of GhostJack: the free Windows
 
 ## Positioning
 
-"Keep the wire. Lose the distance." The PC's sound goes straight to the phone over Wi-Fi or USB, encrypted end to end, with no account and no server in between. Premium adds listening away from home over the internet, still directly to the PC (beta; the router must allow it).
+"Keep the wire. Lose the distance." The PC's sound goes straight to the phone over Wi-Fi or USB, encrypted end to end, with no account and, at home, no server in between. Premium adds listening away from home, through GhostJack's relay, which cannot open the sound (since 2026-12-29; no router setup, up to 4 hours a day for each licence).
 
 ## Operating Context
 
-- First use: install the Windows app, click Start Streaming, click "Pair a phone", scan the QR code or open the link on the phone, press play on the PC.
+- First use: install the Windows app, click Start Streaming, click "Pair a phone", scan the QR code inside the Android app, press play on the PC.
 - The Windows installer is an unsigned MSI, so SmartScreen warns; the site says how to proceed and how to check the SHA-256.
-- Downloads: Windows MSI and Android APK are GitHub release assets on ShogunLabs/ghostjack-pc (v1.0.1). A PhonePe store listing is planned.
+- Downloads: Windows MSI and Android APK are GitHub release assets on ShogunLabs/ghostjack-pc (v1.0). A PhonePe store listing is planned.
 
 ## Capabilities and Constraints
 
 - Windows 10 and 11 (64-bit) to Android only. No Mac, Linux or iPhone.
 - Four delay modes on the phone: Ultra, Low, Balanced, HQ. Pairing by QR code or link. Encrypted streaming. The phone also controls the PC's media and volume.
-- Free: the whole streaming product, no ads (the 1.0.1 Android build shows none; owner, 2026-12-27). Premium: a one-time purchase in the Android app, ₹199 in India and US$3.99 elsewhere, through Dodo Payments (reseller and merchant of record), by UPI or card. One licence is active on one phone at a time. No subscription.
-- Premium features: several phones at once, PC and phone playing together, listening over the internet (beta), mixer (per-app streaming, volume and mute), equalizer, loudness normalization and master gain, custom buffer and codec choice, choosing which media app the buttons control.
+- Free: the whole streaming product, no ads (the 1.0 Android build shows none; owner, 2026-12-27). Premium: a one-time purchase in the Android app, ₹199 in India and US$3.99 elsewhere, through Dodo Payments (reseller and merchant of record), by UPI or card. One licence is active on one phone at a time. No subscription.
+- Premium features: several phones at once, PC and phone playing together, listening away from home, mixer (per-app streaming, volume and mute), equalizer, loudness normalization and master gain, custom buffer and codec choice, choosing which media app the buttons control.
 - The `pair/` and `premium/` pages run JavaScript the apps depend on; their behaviour must not change.
 - Static site on GitHub Pages; no build step today.
 
@@ -56,7 +56,7 @@ The site gets a visitor to install the two halves of GhostJack: the free Windows
 2. Show the mechanism, never a mood: sound leaving the PC and arriving at the phone.
 3. Numbers on the site are real measurements, labelled with where they came from.
 4. Free is the whole product; Premium is listed plainly with its price.
-5. Say the limits: Windows to Android only, unsigned installer, internet listening is a beta that needs the router.
+5. Say the limits: Windows to Android only, unsigned installer, away-from-home listening needs the PC on, has a daily limit and arrives later than at home.
 
 ## Accessibility & Inclusion
 

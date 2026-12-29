@@ -6,7 +6,7 @@ Downloads for the GhostJack Windows app (installer and checksums) and the downlo
 - Releases: https://github.com/ShogunLabs/ghostjack-pc/releases
 - Privacy policy: https://shogunlabs.github.io/ghostjack-privacy/
 
-GhostJack plays your Windows PC's sound on your Android phone over Wi-Fi or USB, encrypted. Built by ShogunLabs on lan-audio by MengBad (MIT). See `LICENSE`.
+GhostJack plays your Windows PC's sound on your Android phone over Wi-Fi or USB, encrypted, and with Premium anywhere else too. Built by ShogunLabs on lan-audio by MengBad (MIT). See `LICENSE`.
 
 ## Screenshots
 
@@ -24,6 +24,6 @@ GhostJack plays your Windows PC's sound on your Android phone over Wi-Fi or USB,
 
 ## Install
 
-Download the installer from the [download page](https://shogunlabs.github.io/ghostjack-pc/) or the [Releases](https://github.com/ShogunLabs/ghostjack-pc/releases) page. Windows SmartScreen may warn because the installer is not signed yet. Compare the SHA-256 printed on the release page with `certutil -hashfile GhostJack-1.0.0-x64.msi SHA256`.
+Download the installer from the [download page](https://shogunlabs.github.io/ghostjack-pc/) or the [Releases](https://github.com/ShogunLabs/ghostjack-pc/releases) page. Windows SmartScreen may warn because the installer is not signed yet. Compare the SHA-256 printed on the release page with `certutil -hashfile GhostJack-1.0-x64.msi SHA256`.
 
 Do not rename this repository: store listings link to its address.

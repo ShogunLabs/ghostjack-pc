@@ -207,7 +207,7 @@
         <div class="steps">
           <ol role="tablist" aria-label="setup steps">
             <li role="presentation"><button role="tab" aria-selected="true" aria-controls="shot" data-spot="34.6,32.4,17,6.6"><b>1</b><span>install and start</span><span>install GhostJack on your PC, open it and click Start Streaming.</span></button></li>
-            <li role="presentation"><button role="tab" aria-selected="false" aria-controls="shot" data-spot="1.1,25.3,18.1,5.4" tabindex="-1"><b>2</b><span>pair your phone</span><span>on the Devices page, click Pair a phone, then open the link or QR code on your phone, once.</span></button></li>
+            <li role="presentation"><button role="tab" aria-selected="false" aria-controls="shot" data-spot="1.1,25.3,18.1,5.4" tabindex="-1"><b>2</b><span>pair your phone</span><span>on the Devices page, click Pair a phone, then tap Scan QR code in the Android app, once.</span></button></li>
             <li role="presentation"><button role="tab" aria-selected="false" aria-controls="shot" data-spot="23,39.6,74.6,14.8" tabindex="-1"><b>3</b><span>press play</span><span>play anything on your PC. the sound comes out of your phone.</span></button></li>
           </ol>
           <figure class="shot" id="shot" role="tabpanel">
@@ -258,7 +258,7 @@
         <div class="tabs" role="tablist" aria-label="connection">
           <button role="tab" aria-selected="true" aria-controls="routes" data-route="wifi">wi-fi</button>
           <button role="tab" aria-selected="false" aria-controls="routes" data-route="usb" tabindex="-1">usb</button>
-          <button role="tab" aria-selected="false" aria-controls="routes" data-route="net" tabindex="-1">internet · premium · beta</button>
+          <button role="tab" aria-selected="false" aria-controls="routes" data-route="net" tabindex="-1">anywhere · premium</button>
         </div>
         <div id="routes" role="tabpanel" aria-label="how the sound travels">
           <figure class="scene" data-kind="route">
@@ -271,7 +271,7 @@
           </figure>
           <p class="route-text" data-text="wifi">same Wi-Fi network: the phone finds the PC on its own. encrypted between your two devices.</p>
           <p class="route-text" data-text="usb" hidden>a USB cable, for the lowest delay.</p>
-          <p class="route-text" data-text="net" hidden><mark>premium</mark> away from home, on mobile data or any other network. turn it on in the Windows app and connect your phone once at home. the sound passes through our relay, encrypted, and the relay cannot hear it.</p>
+          <p class="route-text" data-text="net" hidden><mark>premium</mark> away from home, on mobile data or any other network. turn on “listen away from home” once in the Windows app, then just press Connect: the phone picks the way by itself. the sound passes through our relay, encrypted, and the relay cannot hear it.</p>
         </div>
         <div class="rows" style="margin-top:40px">
           <div class="row"><span>reconnects by itself</span><p>Wi-Fi drops, or your PC changes address, and the phone finds it again. it keeps playing with the screen off.</p></div>
@@ -279,7 +279,7 @@
           <div class="row"><span>a remote in your pocket</span><p>play, pause and skip your PC's media and set its volume from the phone.</p></div>
           <div class="row"><span>encrypted</span><p>your audio is locked between your two devices.</p></div>
           <div class="row"><span>no account</span><p>nothing to sign up for. no ads in either app.</p></div>
-          <div class="row"><span>private by design</span><p>your audio is never recorded or uploaded. there are no accounts and no tracking on the PC.</p></div>
+          <div class="row"><span>private by design</span><p>your audio is never recorded or stored. there are no accounts and no tracking on the PC.</p></div>
         </div>
       </div>
     </div>
@@ -368,9 +368,9 @@
       </div>
       <div>
         <details><summary>do I need the Android app too?<i></i></summary><p>yes. GhostJack has two parts: the Windows app, which sends the sound, and the Android app, which plays it. both are free downloads on this page.</p></details>
-        <details><summary>does it work over the internet?<i></i></summary><p>yes, with Premium, up to 4 hours a day. turn on “listen away from home” in the Windows app and connect your phone once at home. your PC has to be on, with GhostJack streaming. the sound passes through our relay, encrypted from the PC to the phone, so the relay cannot hear it. it arrives later than at home, so it suits music better than films.</p></details>
+        <details><summary>does it work over the internet?<i></i></summary><p>yes, with Premium, up to 4 hours a day. turn on “listen away from home” once in the Windows app, then press Connect on the phone. there is nothing to set up on your router. your PC has to be on, with GhostJack streaming. the sound passes through our relay, encrypted from the PC to the phone, so the relay cannot hear it. it arrives later than at home, so it suits music better than films.</p></details>
         <details><summary>is it free? are there ads?<i></i></summary><p>both apps are free and show no ads. Premium unlocks extra features for a one-time ₹199 in India or US$3.99 elsewhere. see <a href="#pricing">pricing</a>.</p></details>
-        <details><summary>what happens to my audio?<i></i></summary><p>it goes from your PC to your phone, encrypted, and is played and discarded. it is never recorded, uploaded or sent to us. read the <a href="https://shogunlabs.github.io/ghostjack-privacy/">privacy policy</a>.</p></details>
+        <details><summary>what happens to my audio?<i></i></summary><p>it goes from your PC to your phone, encrypted, and is played and discarded. it is never recorded. away from home it passes through our relay, still encrypted, and the relay cannot open or store it. read the <a href="https://shogunlabs.github.io/ghostjack-privacy/">privacy policy</a>.</p></details>
         <details><summary>does it work on Mac, Linux or iPhone?<i></i></summary><p>no. today it is Windows to Android only.</p></details>
         <details><summary>who makes it?<i></i></summary><p>ShogunLabs. GhostJack is built on <a href="https://github.com/MengBad/lan-audio">lan-audio</a> by MengBad, released under the MIT licence.</p></details>
       </div>
