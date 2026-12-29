@@ -166,7 +166,7 @@
       <div class="pitch" id="thesis">
         <h1 class="word"><img src="assets/icon-128.png" alt="" width="54" height="54">GhostJack</h1>
         <p class="thesis">keep the <mark class="sweep" data-t="wire.">wire.</mark><br>lose the <mark class="sweep" data-t="distance.">distance.</mark></p>
-        <p class="sub">your Windows PC's sound plays on your Android phone, over Wi-Fi or USB. encrypted, with no account and no server in between.</p>
+        <p class="sub">your Windows PC's sound plays on your Android phone, over Wi-Fi or USB. encrypted, with no account and, at home, no server in between.</p>
         <div class="dls">
           <div>
             <a class="btn" id="get-win" href="https://github.com/ShogunLabs/ghostjack-pc/releases/download/v1.0/GhostJack-1.0-x64.msi"><svg viewBox="0 0 14 14" aria-hidden="true"><path d="M6 0h2v8.6l3.3-3.3 1.4 1.4L7 12.4 1.3 6.7l1.4-1.4L6 8.6zM1 12.6h12V14H1z" fill="currentColor"/></svg>Windows app</a>
@@ -252,7 +252,7 @@
     <div class="wrap">
       <div class="rail">
         <h2>three ways in</h2>
-        <p>Wi-Fi or USB at home. with Premium, over the internet too, still straight to your PC.</p>
+        <p>Wi-Fi or USB at home. with Premium, anywhere else too.</p>
       </div>
       <div>
         <div class="tabs" role="tablist" aria-label="connection">
@@ -265,13 +265,13 @@
             <div class="stage route-stage">
               <canvas role="img" aria-label="A drawing of the route the sound takes from the PC to the phone for the chosen connection."></canvas>
               <span class="lbl" data-for="pc"><b>windows pc</b></span>
-              <span class="lbl fade" data-for="router"><b>home router</b><span data-ports hidden>allows TCP 39991<br>and UDP 39992</span></span>
+              <span class="lbl fade" data-for="router"><b>home router</b><span data-ports hidden>nothing to set up</span></span>
               <span class="lbl" data-for="phone"><b>android phone</b><span data-where>same Wi-Fi</span></span>
             </div>
           </figure>
           <p class="route-text" data-text="wifi">same Wi-Fi network: the phone finds the PC on its own. encrypted between your two devices.</p>
           <p class="route-text" data-text="usb" hidden>a USB cable, for the lowest delay.</p>
-          <p class="route-text" data-text="net" hidden><mark>premium</mark> <mark>beta</mark> away from home, the phone connects straight to your PC over the internet, with no server in between. your home router must allow incoming TCP 39991 and UDP 39992.</p>
+          <p class="route-text" data-text="net" hidden><mark>premium</mark> away from home, on mobile data or any other network. turn it on in the Windows app and connect your phone once at home. the sound passes through our relay, encrypted, and the relay cannot hear it.</p>
         </div>
         <div class="rows" style="margin-top:40px">
           <div class="row"><span>reconnects by itself</span><p>Wi-Fi drops, or your PC changes address, and the phone finds it again. it keeps playing with the screen off.</p></div>
@@ -314,7 +314,7 @@
             <ul>
               <li>several phones at once: while one Premium phone is connected, Free phones can join the same PC</li>
               <li>PC and phone playing together</li>
-              <li>listening over the internet, straight to your PC (beta; your router must allow it)</li>
+              <li>listening away from home, up to 4 hours a day</li>
               <li>mixer: choose which apps are streamed, with per-app volume and mute</li>
               <li>equalizer, loudness normalization and master gain</li>
               <li>custom buffer and codec choice</li>
@@ -368,7 +368,7 @@
       </div>
       <div>
         <details><summary>do I need the Android app too?<i></i></summary><p>yes. GhostJack has two parts: the Windows app, which sends the sound, and the Android app, which plays it. both are free downloads on this page.</p></details>
-        <details><summary>does it work over the internet?<i></i></summary><p>with Premium, in beta. the phone connects straight to your PC over the internet, with no server in between. your home router must allow incoming TCP 39991 and UDP 39992. without it, your phone and PC need the same Wi-Fi network, or a USB cable.</p></details>
+        <details><summary>does it work over the internet?<i></i></summary><p>yes, with Premium, up to 4 hours a day. turn on “listen away from home” in the Windows app and connect your phone once at home. your PC has to be on, with GhostJack streaming. the sound passes through our relay, encrypted from the PC to the phone, so the relay cannot hear it. it arrives later than at home, so it suits music better than films.</p></details>
         <details><summary>is it free? are there ads?<i></i></summary><p>both apps are free and show no ads. Premium unlocks extra features for a one-time ₹199 in India or US$3.99 elsewhere. see <a href="#pricing">pricing</a>.</p></details>
         <details><summary>what happens to my audio?<i></i></summary><p>it goes from your PC to your phone, encrypted, and is played and discarded. it is never recorded, uploaded or sent to us. read the <a href="https://shogunlabs.github.io/ghostjack-privacy/">privacy policy</a>.</p></details>
         <details><summary>does it work on Mac, Linux or iPhone?<i></i></summary><p>no. today it is Windows to Android only.</p></details>
